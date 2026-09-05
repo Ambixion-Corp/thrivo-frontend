@@ -77,40 +77,42 @@ export function RightSidebar() {
         isCollapsed ? "lg:w-16" : "lg:w-80"
       }`}
     >
-      {/* Collapse Toggle Button - Positioned cleanly below header */}
-      <button
-        onClick={() => setIsCollapsed(!isCollapsed)}
-        title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-        className="absolute -left-3.5 top-20 bg-zinc-900 border border-zinc-700 hover:border-[#38BDF8] rounded-full p-1.5 shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:text-[#38BDF8] text-foreground transition-all z-50 flex items-center justify-center"
-      >
-        {isCollapsed ? (
-          <ChevronLeft className="w-3.5 h-3.5" />
-        ) : (
-          <ChevronRight className="w-3.5 h-3.5" />
-        )}
-      </button>
-
       {/* Header */}
       <div
-        className={`flex h-16 shrink-0 items-center border-b border-border/50 transition-all ${isCollapsed ? "px-0 justify-center" : "px-6 justify-between"}`}
+        className={`flex h-16 shrink-0 items-center border-b border-border/50 transition-all ${isCollapsed ? "px-0 justify-center" : "px-5 justify-between"}`}
       >
         {!isCollapsed ? (
           <>
-            <h2 className="text-sm font-bold text-foreground tracking-tight flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
-              Live Ecosystem
-            </h2>
-            <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-bold">
-              Realtime
-            </span>
+              <h2 className="text-xs font-bold text-foreground tracking-tight">
+                Live Ecosystem
+              </h2>
+              <span className="text-[9px] uppercase font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-bold ml-1">
+                Realtime
+              </span>
+            </div>
+            <button
+              onClick={() => setIsCollapsed(true)}
+              title="Collapse sidebar"
+              className="p-1 rounded-lg hover:bg-white/5 text-zinc-400 hover:text-white transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </>
         ) : (
-          <TrendingUp className="h-5 w-5 text-[#38BDF8]" />
+          <button
+            onClick={() => setIsCollapsed(false)}
+            title="Expand sidebar"
+            className="w-full flex justify-center p-2 hover:bg-white/5 text-zinc-400 hover:text-[#38BDF8] transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
         )}
       </div>
 
       <div
-        className={`flex flex-1 flex-col overflow-y-auto py-5 gap-5 transition-all ${isCollapsed ? "px-2 items-center" : "px-4"}`}
+        className={`flex flex-1 flex-col overflow-y-auto no-scrollbar py-4 gap-4 transition-all ${isCollapsed ? "px-2 items-center" : "px-4"}`}
       >
         {/* Trending Startups Widget */}
         <div

@@ -56,7 +56,7 @@ export function Feed({ role = "founder" }: FeedProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-8 w-full h-full overflow-y-auto py-8 hide-scrollbar max-w-2xl mx-auto snap-y snap-mandatory scroll-smooth">
+    <div className="flex flex-col items-center gap-6 w-full h-full overflow-y-auto no-scrollbar py-2 max-w-2xl mx-auto snap-y snap-mandatory scroll-smooth">
       {data.pages.map((page, pageIndex) => (
         <div key={pageIndex} className="contents">
           {page.items.map((item) => (

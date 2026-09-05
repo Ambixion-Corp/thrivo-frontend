@@ -26,14 +26,24 @@ export default function Home() {
 
   return (
     <div className="relative w-full h-full min-h-[calc(100vh-4rem)] flex flex-col bg-background">
-      {/* Role Switcher - Flow Layout instead of Absolute Overlaps */}
-      <div className="w-full max-w-[450px] mx-auto pt-24 px-4 flex justify-end z-40 relative">
+      {/* Feed Top Control Bar */}
+      <div className="w-full max-w-[480px] mx-auto pt-4 pb-2 px-4 flex items-center justify-between z-30 shrink-0">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
+          <span className="text-xs font-bold text-foreground tracking-tight">
+            Feed Stream
+          </span>
+          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/20">
+            {currentRole.label} View
+          </span>
+        </div>
+
         <div className="relative">
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-card  border border-border hover:bg-secondary transition-opacity shadow-lg min-h-[48px]"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 hover:border-[#38BDF8] transition-colors shadow-sm"
           >
-            <Eye className="w-4 h-4 text-muted-foreground" />
+            <Eye className="w-3.5 h-3.5 text-[#38BDF8]" />
             <span className="text-xs font-bold text-foreground uppercase tracking-wider">
               {currentRole.label}
             </span>
@@ -41,7 +51,7 @@ export default function Home() {
           </button>
 
           {isDropdownOpen && (
-            <div className="absolute top-full right-0 mt-2 w-40 bg-card  border border-border rounded-2xl overflow-hidden shadow-2xl flex flex-col py-1 z-50">
+            <div className="absolute top-full right-0 mt-2 w-40 bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col py-1 z-50">
               {roles.map((r) => (
                 <button
                   key={r.id}
@@ -53,10 +63,10 @@ export default function Home() {
                     }
                     setIsDropdownOpen(false);
                   }}
-                  className={`px-4 py-3 text-xs font-bold uppercase tracking-wider text-left transition-opacity min-h-[48px] flex items-center ${
+                  className={`px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-left transition-colors flex items-center ${
                     currentRoleId === r.id
-                      ? `${r.color} shadow-inner`
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      ? "bg-[#38BDF8]/20 text-[#38BDF8]"
+                      : "text-zinc-400 hover:bg-white/5 hover:text-white"
                   }`}
                 >
                   {r.label}

@@ -52,8 +52,8 @@ export function Sidebar() {
       </div>
 
       {/* Navigation Links */}
-      <div className="flex flex-1 flex-col overflow-y-auto px-3 py-4">
-        <nav className="flex-1 space-y-1">
+      <div className="flex flex-1 flex-col overflow-y-auto no-scrollbar px-3 py-2 justify-between">
+        <nav className="flex-1 space-y-0.5">
           {navigation.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -63,15 +63,15 @@ export function Sidebar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`group flex items-center justify-between rounded-xl px-3.5 py-3 text-sm font-semibold transition-all duration-200 ${
+                className={`group flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-all duration-200 ${
                   isActive
                     ? "bg-[#38BDF8]/10 text-[#38BDF8] shadow-[0_0_15px_rgba(56,189,248,0.15)] border-l-2 border-[#38BDF8]"
                     : "text-zinc-400 hover:text-foreground hover:bg-secondary/40"
                 }`}
               >
-                <div className="flex items-center gap-x-3.5">
+                <div className="flex items-center gap-x-3">
                   <item.icon
-                    className={`h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
                       isActive
                         ? "text-[#38BDF8]"
                         : "text-zinc-400 group-hover:text-foreground"
@@ -83,7 +83,7 @@ export function Sidebar() {
                 </div>
                 {item.badge && (
                   <span
-                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                    className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold ${
                       isActive
                         ? "bg-[#38BDF8] text-black"
                         : "bg-white/10 text-zinc-300"
@@ -97,45 +97,49 @@ export function Sidebar() {
           })}
         </nav>
 
-        {/* Pro Banner */}
-        <div className="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-[#38BDF8]/10 via-[#2563EB]/10 to-transparent border border-[#38BDF8]/20">
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-bold text-[#38BDF8]">
-            <Zap className="w-3.5 h-3.5" />
-            <span>Unify Pro Tier</span>
+        {/* Pro Banner - Compact & Non-overflowing */}
+        <div className="mt-2 mb-1 p-2.5 rounded-xl bg-gradient-to-br from-[#38BDF8]/10 via-[#2563EB]/10 to-transparent border border-[#38BDF8]/20 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2">
+            <Zap className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+            <div>
+              <p className="text-xs font-bold text-[#38BDF8] leading-none">
+                Unify Pro
+              </p>
+              <p className="text-[10px] text-zinc-400 mt-0.5 leading-none">
+                Analytics & Deals
+              </p>
+            </div>
           </div>
-          <p className="text-[11px] text-zinc-400 leading-snug mb-3">
-            Unlock advanced deal analytics & verified investor access.
-          </p>
           <Link
             href="/checkout"
-            className="block w-full py-1.5 px-3 rounded-lg bg-[#38BDF8] text-black font-bold text-[11px] text-center hover:brightness-110 transition-all"
+            className="py-1 px-2.5 rounded-lg bg-[#38BDF8] text-black font-extrabold text-[10px] hover:brightness-110 transition-all shrink-0"
           >
-            Upgrade Plan
+            Upgrade
           </Link>
         </div>
       </div>
 
       {/* Bottom Actions & User Profile */}
-      <div className="p-3 border-t border-border space-y-2">
+      <div className="p-2.5 border-t border-border space-y-1.5 shrink-0">
         <Link
           href="/settings"
-          className="flex w-full items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-all duration-200"
+          className="flex w-full items-center gap-x-3 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-all duration-200"
         >
           <Settings className="h-4 w-4 shrink-0" aria-hidden="true" />
           Settings
         </Link>
 
         {isAuthenticated && user && (
-          <div className="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/5">
+          <div className="flex items-center justify-between p-1.5 px-2 rounded-xl bg-white/5 border border-white/5">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] flex items-center justify-center font-bold text-black text-xs shrink-0">
                 {user.name?.charAt(0) || "U"}
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-bold text-foreground truncate">
+                <p className="text-xs font-bold text-foreground truncate leading-tight">
                   {user.name}
                 </p>
-                <p className="text-[10px] text-muted-foreground uppercase">
+                <p className="text-[9px] text-muted-foreground uppercase leading-tight font-mono">
                   {user.role}
                 </p>
               </div>
@@ -143,7 +147,7 @@ export function Sidebar() {
             <button
               onClick={() => logout()}
               title="Sign Out"
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+              className="p-1 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors shrink-0"
             >
               <LogOut className="w-3.5 h-3.5" />
             </button>

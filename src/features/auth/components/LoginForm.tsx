@@ -20,7 +20,7 @@ export function LoginForm() {
       role: "founder",
       avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Satoshi",
     });
-    router.push("/");
+    router.push("/feed");
   };
 
   const handleGoogleLogin = () => {
@@ -31,7 +31,7 @@ export function LoginForm() {
       role: "founder",
       avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Satoshi",
     });
-    router.push("/");
+    router.push("/feed");
   };
 
   return (
@@ -90,7 +90,7 @@ export function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="founder@startup.com"
-            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             required
           />
         </div>
@@ -105,7 +105,7 @@ export function LoginForm() {
             </label>
             <a
               href="#"
-              className="text-xs text-muted-foreground hover:text-[#00C6D8] transition-colors"
+              className="text-xs text-muted-foreground hover:text-[#38BDF8] transition-colors"
             >
               Forgot password?
             </a>
@@ -116,14 +116,14 @@ export function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             required
           />
         </div>
 
         <button
           type="submit"
-          className="w-full rounded-xl bg-foreground text-background py-3 text-sm font-semibold hover:bg-[#00C6D8] hover:text-black transition-colors shadow-lg mt-2"
+          className="w-full rounded-xl bg-foreground text-background py-3 text-sm font-semibold hover:bg-[#38BDF8] hover:text-black transition-colors shadow-lg mt-2"
         >
           Sign In
         </button>

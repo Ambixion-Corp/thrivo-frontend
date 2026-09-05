@@ -12,7 +12,7 @@ export default function SearchPage() {
     {
       id: 1,
       type: "Startup",
-      title: "Thrivo OS",
+      title: "Unify OS",
       subtitle: "Dev Tribhuwan",
       img: "/startup_feed_1.png",
     },
@@ -36,7 +36,7 @@ export default function SearchPage() {
           <input
             type="text"
             placeholder="Search startups, founders, creators..."
-            className="w-full bg-zinc-900/80 border border-zinc-800 rounded-full pl-12 pr-12 py-4 text-white focus:outline-none focus:border-[#00C6D8] focus:bg-black transition-all shadow-xl text-lg"
+            className="w-full bg-zinc-900/80 border border-zinc-800 rounded-full pl-12 pr-12 py-4 text-white focus:outline-none focus:border-[#38BDF8] focus:bg-black transition-all shadow-xl text-lg"
           />
           <button className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors text-white">
             <Filter className="w-4 h-4" />
@@ -66,7 +66,7 @@ export default function SearchPage() {
                 <div>
                   <h4 className="font-bold text-white text-lg">{res.title}</h4>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-[#00C6D8]">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-[#38BDF8]">
                       {res.type}
                     </span>
                     <span className="text-xs text-zinc-500 font-medium">
@@ -82,7 +82,7 @@ export default function SearchPage() {
         <div>
           <div className="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-6">
             <h3 className="flex items-center gap-2 text-lg font-bold text-white mb-6">
-              <TrendingUp className="w-5 h-5 text-[#8DEE5F]" /> Trending
+              <TrendingUp className="w-5 h-5 text-[#60A5FA]" /> Trending
             </h3>
             <div className="space-y-4">
               {trending.map((trend, i) => (

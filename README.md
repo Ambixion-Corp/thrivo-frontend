@@ -1,8 +1,8 @@
-# Thrivo Core App (Frontend) 🚀
+# Unify Core App (Frontend) 🚀
 
-![Thrivo Header](https://via.placeholder.com/1200x400/0A0A0A/00C6D8?text=Thrivo:+The+OS+for+Entrepreneurship)
+![Unify Header](https://via.placeholder.com/1200x400/0A0A0A/00C6D8?text=Unify:+The+OS+for+Entrepreneurship)
 
-> **Thrivo** is a horizontal ecosystem designed to solve "founder tool fatigue" by unifying the startup journey end-to-end. It seamlessly connects builders (founders), marketers (creators), funders (investors), and buyers (consumers) under one roof.
+> **Unify** is a horizontal ecosystem designed to solve "founder tool fatigue" by unifying the startup journey end-to-end. It seamlessly connects builders (founders), marketers (creators), funders (investors), and buyers (consumers) under one roof.
 
 ## 🏗 Phase 1 MVP
 
@@ -84,4 +84,4 @@ This repository uses [release-please](https://github.com/googleapis/release-plea
 
 - **Creator Marketplace**: Affiliate loops for creators promoting vetted products.
 - **Consumer Marketplace**: Native storefronts allowing users to buy products directly from the discovery feed.
-- **Backend Integration**: Swap out remaining TanStack Query mock APIs for live endpoints from `thrivo-backend` (NestJS/PostgreSQL), once backend development and conflict resolutions are finalized.
+- **Backend Integration**: Swap out remaining TanStack Query mock APIs for live endpoints from `unify-backend` (NestJS/PostgreSQL), once backend development and conflict resolutions are finalized.

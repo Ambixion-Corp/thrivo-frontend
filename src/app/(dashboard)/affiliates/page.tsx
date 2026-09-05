@@ -12,12 +12,12 @@ export default function AffiliatesPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-gradient-to-tr from-[#00C6D8] to-[#8DEE5F] text-black shadow-[0_0_20px_rgba(141,238,95,0.4)]">
+              <div className="p-3 rounded-2xl bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] text-black shadow-[0_0_20px_rgba(96,165,250,0.4)]">
                 <Sparkles className="w-8 h-8" />
               </div>
               <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
                 Creator{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#2563EB]">
                   Hub
                 </span>
               </h1>

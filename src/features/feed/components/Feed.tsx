@@ -75,7 +75,7 @@ export function Feed({ role = "founder" }: FeedProps) {
         className="w-full flex items-center justify-center py-6 snap-start"
       >
         {isFetchingNextPage ? (
-          <div className="h-8 w-8 rounded-full border-4 border-muted border-t-[#00C6D8] animate-spin" />
+          <div className="h-8 w-8 rounded-full border-4 border-muted border-t-[#38BDF8] animate-spin" />
         ) : !hasNextPage ? (
           <p className="text-muted-foreground text-sm font-medium">
             You&apos;ve reached the end!

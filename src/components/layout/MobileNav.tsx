@@ -8,7 +8,7 @@ export function MobileNav() {
   const pathname = usePathname();
 
   const navItems = [
-    { name: "Home", href: "/", icon: Home },
+    { name: "Home", href: "/feed", icon: Home },
     { name: "Search", href: "/search", icon: Search },
     { name: "Add", href: "/add", icon: PlusSquare },
     { name: "Messages", href: "/messages", icon: MessageSquare },
@@ -36,7 +36,7 @@ export function MobileNav() {
               <item.icon
                 className={`w-6 h-6 mb-1 transition-all ${
                   isActive
-                    ? "text-white"
+                    ? "text-[#38BDF8]"
                     : "text-zinc-500 group-hover:text-zinc-300"
                 }`}
                 strokeWidth={isActive ? 2.5 : 2}
@@ -44,7 +44,7 @@ export function MobileNav() {
               <span
                 className={`text-[10px] font-medium transition-all ${
                   isActive
-                    ? "text-white"
+                    ? "text-[#38BDF8]"
                     : "text-zinc-500 group-hover:text-zinc-300"
                 }`}
               >
@@ -52,7 +52,7 @@ export function MobileNav() {
               </span>
 
               {isActive && (
-                <span className="absolute bottom-1 w-1 h-1 rounded-full bg-white" />
+                <span className="absolute bottom-1 w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38bdf8]" />
               )}
             </Link>
           );

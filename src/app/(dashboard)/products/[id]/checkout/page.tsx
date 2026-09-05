@@ -35,7 +35,7 @@ export default async function ProductCheckoutPage({
               <input
                 type="email"
                 placeholder="Email Address"
-                className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors"
               />
             </div>
 
@@ -49,25 +49,25 @@ export default async function ProductCheckoutPage({
                   <input
                     type="text"
                     placeholder="Card Number"
-                    className="w-full bg-black border border-zinc-800 rounded-xl pl-12 pr-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                    className="w-full bg-black border border-zinc-800 rounded-xl pl-12 pr-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <input
                     type="text"
                     placeholder="MM / YY"
-                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors"
                   />
                   <input
                     type="text"
                     placeholder="CVC"
-                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
               </div>
             </div>
 
-            <button className="w-full py-4 bg-purple-500 text-white font-bold rounded-xl hover:bg-purple-600 transition-colors shadow-lg shadow-purple-500/20 flex items-center justify-center gap-2">
+            <button className="w-full py-4 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
               <ShieldCheck className="w-5 h-5" /> Pay Securely
             </button>
           </div>
@@ -88,9 +88,7 @@ export default async function ProductCheckoutPage({
                 />
               </div>
               <div>
-                <h4 className="font-bold text-white">
-                  Thrivo Pro Subscription
-                </h4>
+                <h4 className="font-bold text-white">Unify Pro Subscription</h4>
                 <p className="text-sm text-zinc-400">Annual Plan</p>
                 <p className="font-bold text-white mt-1">$299.00</p>
               </div>
@@ -111,15 +109,13 @@ export default async function ProductCheckoutPage({
 
             <div className="flex items-center justify-between">
               <span className="font-bold text-white text-lg">Total</span>
-              <span className="font-bold text-purple-400 text-2xl">
-                $299.00
-              </span>
+              <span className="font-bold text-blue-400 text-2xl">$299.00</span>
             </div>
 
-            <div className="mt-8 bg-purple-500/10 border border-purple-500/20 rounded-xl p-4 flex items-start gap-3">
-              <CheckCircle2 className="w-5 h-5 text-purple-400 shrink-0" />
-              <p className="text-xs text-purple-300 leading-relaxed">
-                By purchasing, you agree to Thrivo&apos;s Terms of Service and
+            <div className="mt-8 bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-blue-400 shrink-0" />
+              <p className="text-xs text-blue-300 leading-relaxed">
+                By purchasing, you agree to Unify&apos;s Terms of Service and
                 Privacy Policy. Direct-from-feed purchases route 100% of funds
                 to the founder.
               </p>

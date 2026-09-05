@@ -1,16 +1,19 @@
+"use client";
+
 import { Search, LogIn } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { NotificationDropdown } from "./NotificationDropdown";
+import { useAuthStore } from "@/store/authStore";
 
 export function Header() {
-  // Temporary auth state for UI purposes
-  const isAuthenticated = false;
+  const { user, isAuthenticated } = useAuthStore();
 
   return (
     <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-border bg-background/80 backdrop-blur-md px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
       <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
         {/* Search Bar */}
-        <form className="relative flex flex-1" action="#" method="GET">
+        <form className="relative flex flex-1" action="/search" method="GET">
           <label htmlFor="search-field" className="sr-only">
             Search
           </label>
@@ -20,11 +23,16 @@ export function Header() {
           />
           <input
             id="search-field"
-            className="block h-full w-full border-0 py-0 pl-9 pr-0 text-foreground bg-transparent placeholder:text-muted-foreground focus:ring-0 sm:text-sm"
+            className="block h-full w-full border-0 py-0 pl-9 pr-12 text-foreground bg-transparent placeholder:text-muted-foreground focus:ring-0 sm:text-sm"
             placeholder="Search founders, startups, investors..."
             type="search"
-            name="search"
+            name="q"
           />
+          <div className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 items-center pointer-events-none">
+            <kbd className="px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 bg-white/5 border border-white/10 rounded">
+              ⌘K
+            </kbd>
+          </div>
         </form>
 
         <div className="flex items-center gap-x-4 lg:gap-x-6">
@@ -38,13 +46,37 @@ export function Header() {
           />
 
           {/* Profile or Login CTA */}
-          {isAuthenticated ? (
-            <button className="flex items-center p-1.5 focus:outline-none">
-              <span className="sr-only">Open user menu</span>
-              <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-[#00C6D8] to-[#8DEE5F] flex items-center justify-center shadow-inner">
-                <span className="text-black font-bold text-xs">U</span>
+          {isAuthenticated && user ? (
+            <Link
+              href="/profile"
+              className="flex items-center gap-2.5 p-1.5 rounded-full hover:bg-secondary/60 transition-colors group"
+            >
+              <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[1.5px] shrink-0">
+                {user.avatar ? (
+                  <div className="w-full h-full rounded-full overflow-hidden relative">
+                    <Image
+                      src={user.avatar}
+                      alt={user.name}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full h-full rounded-full bg-[#0F172A] flex items-center justify-center font-bold text-white text-xs">
+                    {user.name?.charAt(0) || "U"}
+                  </div>
+                )}
               </div>
-            </button>
+              <div className="hidden md:flex flex-col text-left">
+                <span className="text-xs font-bold text-foreground leading-tight group-hover:text-[#38BDF8] transition-colors">
+                  {user.name}
+                </span>
+                <span className="text-[10px] text-[#38BDF8] font-semibold uppercase tracking-wider">
+                  {user.role}
+                </span>
+              </div>
+            </Link>
           ) : (
             <Link
               href="/login"

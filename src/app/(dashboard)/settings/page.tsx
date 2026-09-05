@@ -29,7 +29,7 @@ export default function SettingsPage() {
         {/* Sidebar Nav */}
         <div className="md:col-span-3 space-y-2">
           <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-zinc-900 text-white font-medium">
-            <SettingsIcon className="w-5 h-5 text-[#00C6D8]" /> Account
+            <SettingsIcon className="w-5 h-5 text-[#38BDF8]" /> Account
           </button>
           <button className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-zinc-900/50 text-zinc-400 font-medium transition-colors">
             <Shield className="w-5 h-5" /> Security
@@ -84,7 +84,7 @@ export default function SettingsPage() {
                     </p>
                   </div>
                 </div>
-                <button className="px-4 py-2 bg-[#00C6D8] text-black text-sm font-bold rounded-xl hover:bg-[#00C6D8]/80 transition-colors">
+                <button className="px-4 py-2 bg-[#38BDF8] text-black text-sm font-bold rounded-xl hover:bg-[#38BDF8]/80 transition-colors">
                   Enable
                 </button>
               </div>

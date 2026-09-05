@@ -13,7 +13,7 @@ const mockDeals: Deal[] = [
   {
     id: "deal_1",
     startupId: "startup_1",
-    startupName: "Thrivo",
+    startupName: "Unify",
     startupAvatar: "/startup_feed_1.png",
     founderName: "Dev Tribhuwan",
     status: "Approved",

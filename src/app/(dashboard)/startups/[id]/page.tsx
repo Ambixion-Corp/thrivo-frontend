@@ -91,11 +91,11 @@ export default function StartupProfilePage() {
                   href={`/founders/${fId}`}
                   className="flex items-center gap-3 group"
                 >
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#00C6D8] to-[#8DEE5F] p-[1.5px]">
+                  <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[1.5px]">
                     <div className="h-full w-full bg-background rounded-full" />
                   </div>
                   <div>
-                    <p className="font-semibold text-sm group-hover:text-[#00C6D8] transition-colors">
+                    <p className="font-semibold text-sm group-hover:text-[#38BDF8] transition-colors">
                       Founder Profile
                     </p>
                     <p className="text-xs text-muted-foreground">

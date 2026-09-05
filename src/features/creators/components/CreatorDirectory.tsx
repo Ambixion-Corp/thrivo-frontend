@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getCreators } from "../api/getCreators";
 import Image from "next/image";
+import Link from "next/link";
 import {
   MonitorPlay,
   Camera,
@@ -21,7 +22,7 @@ export function CreatorDirectory() {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="w-8 h-8 rounded-full border-4 border-muted border-t-[#8DEE5F] animate-spin" />
+        <div className="w-8 h-8 rounded-full border-4 border-muted border-t-[#60A5FA] animate-spin" />
       </div>
     );
   }
@@ -43,7 +44,7 @@ export function CreatorDirectory() {
           <input
             type="text"
             placeholder="Search niches, names..."
-            className="w-full md:w-64 bg-zinc-900 border border-zinc-800 rounded-full pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-[#8DEE5F]/50 transition-colors"
+            className="w-full md:w-64 bg-zinc-900 border border-zinc-800 rounded-full pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-[#60A5FA]/50 transition-colors"
           />
         </div>
       </div>
@@ -55,7 +56,7 @@ export function CreatorDirectory() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             key={creator.id}
-            className="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-6 hover:border-zinc-700 transition-all hover:shadow-[0_8px_30px_rgba(141,238,95,0.05)] group"
+            className="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-6 hover:border-[#38BDF8]/40 transition-all hover:shadow-[0_8px_30px_rgba(56,189,248,0.1)] group"
           >
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-4">
@@ -69,10 +70,10 @@ export function CreatorDirectory() {
                   />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white text-lg leading-tight">
+                  <h3 className="font-bold text-white text-lg leading-tight group-hover:text-[#38BDF8] transition-colors">
                     {creator.name}
                   </h3>
-                  <p className="text-xs text-[#8DEE5F] font-medium">
+                  <p className="text-xs text-[#38BDF8] font-medium">
                     {creator.username}
                   </p>
                 </div>
@@ -82,7 +83,7 @@ export function CreatorDirectory() {
                   <MonitorPlay className="w-4 h-4 text-red-500" />
                 )}
                 {creator.platforms.includes("instagram") && (
-                  <Camera className="w-4 h-4 text-pink-500" />
+                  <Camera className="w-4 h-4 text-sky-500" />
                 )}
                 {creator.platforms.includes("twitter") && (
                   <MessageCircle className="w-4 h-4 text-blue-400" />
@@ -122,10 +123,13 @@ export function CreatorDirectory() {
               </div>
             </div>
 
-            <button className="w-full mt-6 py-2.5 bg-white text-black font-bold text-sm rounded-xl hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 duration-300">
+            <Link
+              href={`/creators/${creator.id}`}
+              className="w-full mt-6 py-2.5 bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black font-extrabold text-sm rounded-xl hover:brightness-110 transition-all flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 duration-300 shadow-[0_0_20px_rgba(56,189,248,0.2)]"
+            >
               <MessageSquare className="w-4 h-4" />
               Pitch Campaign
-            </button>
+            </Link>
           </motion.div>
         ))}
       </div>

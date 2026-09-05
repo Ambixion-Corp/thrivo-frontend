@@ -69,7 +69,7 @@ export default function StartupAnalyticsPage() {
             <ArrowLeft className="h-4 w-4" />
             Back to My Startups
           </Link>
-          <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-[#00C6D8]">
+          <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-[#38BDF8]">
             Startup analytics
           </p>
           <h1 className="mt-2 text-3xl font-bold text-foreground">
@@ -114,7 +114,7 @@ export default function StartupAnalyticsPage() {
       <section className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00C6D8]/10 text-[#00C6D8]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#38BDF8]/10 text-[#38BDF8]">
               <BarChart3 className="h-5 w-5" />
             </div>
             <div>
@@ -179,7 +179,7 @@ function MetricCard({
 }) {
   return (
     <div className="rounded-3xl border border-border bg-card p-6">
-      <div className="flex items-center justify-between text-[#00C6D8]">
+      <div className="flex items-center justify-between text-[#38BDF8]">
         <span className="text-sm font-semibold text-muted-foreground">
           {label}
         </span>
@@ -208,7 +208,7 @@ function PipelineRow({
       </div>
       <div className="mt-2 h-2 rounded-full bg-muted">
         <div
-          className="h-2 rounded-full bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F]"
+          className="h-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB]"
           style={{ width: progress }}
         />
       </div>

@@ -39,7 +39,7 @@ export function SettingsLayout() {
             onClick={() => setActiveTab("profile")}
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap ${
               activeTab === "profile"
-                ? "bg-[#00C6D8]/10 text-[#00C6D8] font-semibold border border-[#00C6D8]/20 shadow-[0_0_20px_rgba(0,198,216,0.1)]"
+                ? "bg-[#38BDF8]/10 text-[#38BDF8] font-semibold border border-[#38BDF8]/20 shadow-[0_0_20px_rgba(56,189,248,0.1)]"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
@@ -51,7 +51,7 @@ export function SettingsLayout() {
             onClick={() => setActiveTab("startup")}
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap ${
               activeTab === "startup"
-                ? "bg-[#00C6D8]/10 text-[#00C6D8] font-semibold border border-[#00C6D8]/20 shadow-[0_0_20px_rgba(0,198,216,0.1)]"
+                ? "bg-[#38BDF8]/10 text-[#38BDF8] font-semibold border border-[#38BDF8]/20 shadow-[0_0_20px_rgba(56,189,248,0.1)]"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
@@ -63,7 +63,7 @@ export function SettingsLayout() {
             onClick={() => setActiveTab("investor")}
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap ${
               activeTab === "investor"
-                ? "bg-[#00C6D8]/10 text-[#00C6D8] font-semibold border border-[#00C6D8]/20 shadow-[0_0_20px_rgba(0,198,216,0.1)]"
+                ? "bg-[#38BDF8]/10 text-[#38BDF8] font-semibold border border-[#38BDF8]/20 shadow-[0_0_20px_rgba(56,189,248,0.1)]"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
@@ -75,7 +75,7 @@ export function SettingsLayout() {
             onClick={() => setActiveTab("creator")}
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap ${
               activeTab === "creator"
-                ? "bg-[#8DEE5F]/10 text-[#8DEE5F] font-semibold border border-[#8DEE5F]/20 shadow-[0_0_20px_rgba(141,238,95,0.1)]"
+                ? "bg-[#60A5FA]/10 text-[#60A5FA] font-semibold border border-[#60A5FA]/20 shadow-[0_0_20px_rgba(96,165,250,0.1)]"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
@@ -104,14 +104,14 @@ export function SettingsLayout() {
             }`}
           >
             <Crown className="w-5 h-5" />
-            Thrivo Pro
+            Unify Pro
           </button>
 
           <button
             onClick={() => setActiveTab("privacy")}
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap ${
               activeTab === "privacy"
-                ? "bg-[#8DEE5F]/10 text-[#8DEE5F] font-semibold border border-[#8DEE5F]/20 shadow-[0_0_20px_rgba(141,238,95,0.1)]"
+                ? "bg-[#60A5FA]/10 text-[#60A5FA] font-semibold border border-[#60A5FA]/20 shadow-[0_0_20px_rgba(96,165,250,0.1)]"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
@@ -127,10 +127,10 @@ export function SettingsLayout() {
         <div
           className={`absolute top-0 right-0 w-[500px] h-[500px] rounded-full blur-[150px] pointer-events-none transition-colors duration-1000 -z-10 ${
             activeTab === "profile"
-              ? "bg-[#00C6D8]/5"
+              ? "bg-[#38BDF8]/5"
               : activeTab === "subscription"
                 ? "bg-yellow-500/10"
-                : "bg-[#8DEE5F]/5"
+                : "bg-[#60A5FA]/5"
           }`}
         />
 
@@ -146,7 +146,7 @@ export function SettingsLayout() {
           </h2>
           <p className="text-muted-foreground mt-1">
             {activeTab === "profile" &&
-              "Manage how you appear on the Thrivo platform."}
+              "Manage how you appear on the Unify platform."}
             {activeTab === "startup" &&
               "Update your pitch deck, financials, and growth metrics."}
             {activeTab === "investor" &&
@@ -158,7 +158,7 @@ export function SettingsLayout() {
             {activeTab === "privacy" &&
               "Control your data, metrics visibility, and NDA requirements."}
             {activeTab === "subscription" &&
-              "Manage your billing, invoices, and Thrivo Pro features."}
+              "Manage your billing, invoices, and Unify Pro features."}
           </p>
         </div>
 

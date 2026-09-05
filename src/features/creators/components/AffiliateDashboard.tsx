@@ -51,33 +51,33 @@ export function AffiliateDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-black/40 backdrop-blur-xl border border-white/5 p-6 rounded-3xl relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-6 opacity-20 group-hover:opacity-100 transition-opacity">
-            <MousePointerClick className="w-12 h-12 text-[#00C6D8]" />
+            <MousePointerClick className="w-12 h-12 text-[#38BDF8]" />
           </div>
           <h4 className="text-zinc-500 font-semibold mb-2">
             Total Link Clicks
           </h4>
           <p className="text-4xl font-extrabold text-white">5,290</p>
-          <p className="text-sm text-[#8DEE5F] mt-2 flex items-center gap-1 font-medium">
+          <p className="text-sm text-[#60A5FA] mt-2 flex items-center gap-1 font-medium">
             <TrendingUp className="w-4 h-4" /> +12% this week
           </p>
         </div>
 
         <div className="bg-black/40 backdrop-blur-xl border border-white/5 p-6 rounded-3xl relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-6 opacity-20 group-hover:opacity-100 transition-opacity">
-            <CheckCircle2 className="w-12 h-12 text-[#8DEE5F]" />
+            <CheckCircle2 className="w-12 h-12 text-[#60A5FA]" />
           </div>
           <h4 className="text-zinc-500 font-semibold mb-2">
             Verified Conversions
           </h4>
           <p className="text-4xl font-extrabold text-white">137</p>
-          <p className="text-sm text-[#8DEE5F] mt-2 flex items-center gap-1 font-medium">
+          <p className="text-sm text-[#60A5FA] mt-2 flex items-center gap-1 font-medium">
             <TrendingUp className="w-4 h-4" /> +4% this week
           </p>
         </div>
 
-        <div className="bg-gradient-to-br from-[#8DEE5F]/10 to-[#00C6D8]/10 backdrop-blur-xl border border-[#8DEE5F]/20 p-6 rounded-3xl relative overflow-hidden group shadow-[0_0_30px_rgba(141,238,95,0.05)]">
+        <div className="bg-gradient-to-br from-[#60A5FA]/10 to-[#38BDF8]/10 backdrop-blur-xl border border-[#60A5FA]/20 p-6 rounded-3xl relative overflow-hidden group shadow-[0_0_30px_rgba(96,165,250,0.05)]">
           <div className="absolute top-0 right-0 p-6 opacity-50 group-hover:opacity-100 transition-opacity group-hover:scale-110">
-            <DollarSign className="w-12 h-12 text-[#8DEE5F]" />
+            <DollarSign className="w-12 h-12 text-[#60A5FA]" />
           </div>
           <h4 className="text-zinc-400 font-semibold mb-2">Pending Payouts</h4>
           <p className="text-4xl font-extrabold text-white tracking-tight">
@@ -147,7 +147,7 @@ export function AffiliateDashboard() {
                         </div>
                         <div className="text-xs text-zinc-500 font-medium">
                           {camp.status === "Active" ? (
-                            <span className="text-[#8DEE5F]">● Active</span>
+                            <span className="text-[#60A5FA]">● Active</span>
                           ) : (
                             <span>Completed</span>
                           )}
@@ -159,13 +159,13 @@ export function AffiliateDashboard() {
                     <div className="flex flex-col gap-1">
                       {camp.bounty !== "$0" && (
                         <span className="text-xs font-medium text-zinc-300">
-                          <span className="text-[#00C6D8]">{camp.bounty}</span>{" "}
+                          <span className="text-[#38BDF8]">{camp.bounty}</span>{" "}
                           / signup
                         </span>
                       )}
                       {camp.commission !== "0%" && (
                         <span className="text-xs font-medium text-zinc-300">
-                          <span className="text-[#8DEE5F]">
+                          <span className="text-[#60A5FA]">
                             {camp.commission}
                           </span>{" "}
                           rev-share
@@ -179,7 +179,7 @@ export function AffiliateDashboard() {
                   <td className="p-4 text-right font-semibold text-white">
                     {camp.conversions.toLocaleString()}
                   </td>
-                  <td className="p-4 text-right font-bold text-[#8DEE5F]">
+                  <td className="p-4 text-right font-bold text-[#60A5FA]">
                     {camp.earnings}
                   </td>
                   <td className="p-4 text-center">

@@ -22,7 +22,7 @@ const StatusIcon = ({ status }: { status: Deal["status"] }) => {
     case "Passed":
       return <XCircle className="w-4 h-4 text-red-500" />;
     case "Invested":
-      return <ArrowUpRight className="w-4 h-4 text-[#00C6D8]" />;
+      return <ArrowUpRight className="w-4 h-4 text-[#38BDF8]" />;
   }
 };
 
@@ -39,7 +39,7 @@ export function DealFlow() {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="w-8 h-8 rounded-full border-4 border-muted border-t-[#00C6D8] animate-spin" />
+        <div className="w-8 h-8 rounded-full border-4 border-muted border-t-[#38BDF8] animate-spin" />
       </div>
     );
   }
@@ -61,8 +61,8 @@ export function DealFlow() {
   return (
     <div className="py-8 w-full">
       <div className="flex items-center gap-3 mb-8">
-        <div className="w-10 h-10 rounded-xl bg-[#00C6D8]/20 flex items-center justify-center">
-          <FolderLock className="w-5 h-5 text-[#00C6D8]" />
+        <div className="w-10 h-10 rounded-xl bg-[#38BDF8]/20 flex items-center justify-center">
+          <FolderLock className="w-5 h-5 text-[#38BDF8]" />
         </div>
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight">
@@ -117,7 +117,7 @@ export function DealFlow() {
                           <div>
                             <Link
                               href={`/startups/${deal.startupId}`}
-                              className="font-bold text-white text-sm hover:text-[#00C6D8] transition-colors line-clamp-1"
+                              className="font-bold text-white text-sm hover:text-[#38BDF8] transition-colors line-clamp-1"
                             >
                               {deal.startupName}
                             </Link>
@@ -136,7 +136,7 @@ export function DealFlow() {
                           {deal.requestedAt}
                         </span>
                         {deal.dealSize && (
-                          <span className="text-[#8DEE5F] font-bold">
+                          <span className="text-[#60A5FA] font-bold">
                             {deal.dealSize}
                           </span>
                         )}

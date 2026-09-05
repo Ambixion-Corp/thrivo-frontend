@@ -46,21 +46,21 @@ export default function FoundersPage() {
             <Link
               key={founder.id}
               href={`/founders/${founder.id}`}
-              className="group block rounded-3xl bg-card border border-border shadow-sm p-6 hover:border-[#00C6D8]/50 transition-all duration-300 relative overflow-hidden"
+              className="group block rounded-3xl bg-card border border-border shadow-sm p-6 hover:border-[#38BDF8]/50 transition-all duration-300 relative overflow-hidden"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#00C6D8]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#38BDF8]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               <div className="flex items-start gap-4 relative">
-                <div className="h-16 w-16 shrink-0 rounded-full bg-gradient-to-tr from-[#00C6D8] to-[#8DEE5F] p-[2px]">
+                <div className="h-16 w-16 shrink-0 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[2px]">
                   <div className="h-full w-full rounded-full bg-background flex items-center justify-center text-xl font-bold">
                     {founder.name.charAt(0)}
                   </div>
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h2 className="text-xl font-bold text-foreground truncate group-hover:text-[#00C6D8] transition-colors flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-foreground truncate group-hover:text-[#38BDF8] transition-colors flex items-center gap-2">
                     {founder.name}
-                    <span className="text-xs font-bold text-[#00C6D8] bg-[#00C6D8]/10 px-1.5 py-0.5 rounded-full border border-[#00C6D8]/20">
+                    <span className="text-xs font-bold text-[#38BDF8] bg-[#38BDF8]/10 px-1.5 py-0.5 rounded-full border border-[#38BDF8]/20">
                       {founder.username}
                     </span>
                   </h2>

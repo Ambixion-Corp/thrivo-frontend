@@ -18,7 +18,7 @@ export async function createClient() {
           data: {
             user: {
               id: "mock-user-id",
-              email: "founder@thrivo.app",
+              email: "founder@unify.app",
               user_metadata: {
                 full_name: "Mock Founder",
               },

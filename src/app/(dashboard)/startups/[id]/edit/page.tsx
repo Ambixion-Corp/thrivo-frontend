@@ -18,13 +18,13 @@ interface StartupDraft {
 function getInitialDraft(startup: StartupProfile): StartupDraft {
   if (typeof window !== "undefined") {
     const savedDraft = window.sessionStorage.getItem(
-      `thrivo-startup-${startup.id}`,
+      `unify-startup-${startup.id}`,
     );
     if (savedDraft) {
       try {
         return JSON.parse(savedDraft) as StartupDraft;
       } catch {
-        window.sessionStorage.removeItem(`thrivo-startup-${startup.id}`);
+        window.sessionStorage.removeItem(`unify-startup-${startup.id}`);
       }
     }
   }
@@ -99,7 +99,7 @@ function StartupEditorForm({ startup }: { startup: StartupProfile }) {
   const handleSave = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     window.sessionStorage.setItem(
-      `thrivo-startup-${startup.id}`,
+      `unify-startup-${startup.id}`,
       JSON.stringify(draft),
     );
     setSaved(true);
@@ -116,7 +116,7 @@ function StartupEditorForm({ startup }: { startup: StartupProfile }) {
       </Link>
 
       <div className="mt-8 mb-8">
-        <p className="text-sm font-semibold uppercase tracking-widest text-[#00C6D8]">
+        <p className="text-sm font-semibold uppercase tracking-widest text-[#38BDF8]">
           Startup profile
         </p>
         <h1 className="mt-2 text-3xl font-bold text-foreground">
@@ -140,7 +140,7 @@ function StartupEditorForm({ startup }: { startup: StartupProfile }) {
               required
               value={draft.name}
               onChange={(event) => updateDraft("name", event.target.value)}
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition focus:border-[#00C6D8] focus:ring-2 focus:ring-[#00C6D8]/20"
+              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/20"
             />
           </label>
 
@@ -152,7 +152,7 @@ function StartupEditorForm({ startup }: { startup: StartupProfile }) {
               required
               value={draft.oneLiner}
               onChange={(event) => updateDraft("oneLiner", event.target.value)}
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition focus:border-[#00C6D8] focus:ring-2 focus:ring-[#00C6D8]/20"
+              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/20"
             />
           </label>
 
@@ -161,7 +161,7 @@ function StartupEditorForm({ startup }: { startup: StartupProfile }) {
             <select
               value={draft.stage}
               onChange={(event) => updateDraft("stage", event.target.value)}
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition focus:border-[#00C6D8] focus:ring-2 focus:ring-[#00C6D8]/20"
+              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/20"
             >
               <option>Pre-Seed</option>
               <option>Seed</option>
@@ -187,7 +187,7 @@ function StartupEditorForm({ startup }: { startup: StartupProfile }) {
               onChange={(event) =>
                 updateDraft("description", event.target.value)
               }
-              className="w-full resize-y rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition focus:border-[#00C6D8] focus:ring-2 focus:ring-[#00C6D8]/20"
+              className="w-full resize-y rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/20"
             />
           </label>
         </div>
@@ -206,7 +206,7 @@ function StartupEditorForm({ startup }: { startup: StartupProfile }) {
             </Link>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-sm font-semibold text-background transition hover:bg-[#00C6D8] hover:text-black"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-sm font-semibold text-background transition hover:bg-[#38BDF8] hover:text-black"
             >
               {saved ? (
                 <Check className="h-4 w-4" />

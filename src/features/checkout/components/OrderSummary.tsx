@@ -23,8 +23,8 @@ export function OrderSummary({
   return (
     <div className="w-full max-w-lg mx-auto p-8 flex flex-col justify-center h-full">
       <div className="flex items-center gap-2 mb-8">
-        <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center">
-          <Package className="w-5 h-5 text-purple-400" />
+        <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center">
+          <Package className="w-5 h-5 text-blue-400" />
         </div>
         <div>
           <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">
@@ -37,12 +37,12 @@ export function OrderSummary({
       </div>
 
       <div className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden mb-8 backdrop-blur-sm relative group">
-        <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-sky-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
         <div className="aspect-video w-full relative bg-black/50 border-b border-white/5">
           {/* Fallback pattern if no image */}
           <div className="absolute inset-0 flex items-center justify-center opacity-20">
-            <Zap className="w-24 h-24 text-purple-500" />
+            <Zap className="w-24 h-24 text-blue-500" />
           </div>
           <Image
             src="/feed-placeholder.png"
@@ -84,7 +84,7 @@ export function OrderSummary({
 
       <div className="flex items-center gap-2 justify-center text-xs text-zinc-500 font-medium">
         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-        Backed by Thrivo Buyer Protection
+        Backed by Unify Buyer Protection
       </div>
     </div>
   );

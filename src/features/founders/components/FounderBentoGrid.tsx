@@ -70,7 +70,7 @@ export function FounderBentoGrid({
         >
           {!hasAccess && (
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/40 backdrop-blur-md rounded-[2rem] border border-white/10 shadow-2xl p-6 text-center">
-              <Lock className="w-8 h-8 text-[#00C6D8] mb-4" />
+              <Lock className="w-8 h-8 text-[#38BDF8] mb-4" />
               <h4 className="text-lg font-bold text-white mb-2">
                 Private Data Room
               </h4>
@@ -87,10 +87,10 @@ export function FounderBentoGrid({
           )}
 
           <div
-            className={`flex-1 rounded-[2rem] bg-gradient-to-br from-[#00C6D8]/10 to-transparent border border-[#00C6D8]/20 shadow-xl p-8 flex flex-col justify-center relative overflow-hidden group hover:border-[#00C6D8]/40 transition-colors duration-500 ${!hasAccess ? "opacity-30" : ""}`}
+            className={`flex-1 rounded-[2rem] bg-gradient-to-br from-[#38BDF8]/10 to-transparent border border-[#38BDF8]/20 shadow-xl p-8 flex flex-col justify-center relative overflow-hidden group hover:border-[#38BDF8]/40 transition-colors duration-500 ${!hasAccess ? "opacity-30" : ""}`}
           >
-            <div className="absolute -right-10 -top-10 h-32 w-32 bg-[#00C6D8]/20 rounded-full blur-3xl group-hover:bg-[#00C6D8]/40 transition-colors duration-700" />
-            <div className="flex items-center gap-3 text-[#00C6D8] mb-3 relative z-10">
+            <div className="absolute -right-10 -top-10 h-32 w-32 bg-[#38BDF8]/20 rounded-full blur-3xl group-hover:bg-[#38BDF8]/40 transition-colors duration-700" />
+            <div className="flex items-center gap-3 text-[#38BDF8] mb-3 relative z-10">
               <TrendingUp className="h-6 w-6" />
               <span className="font-bold text-sm tracking-widest uppercase">
                 Total Raised
@@ -105,8 +105,8 @@ export function FounderBentoGrid({
             className={`flex-1 grid grid-cols-2 gap-6 ${!hasAccess ? "opacity-30" : ""}`}
           >
             <div className="glass-panel rounded-[2rem] p-6 flex flex-col items-center justify-center text-center group transition-colors duration-300 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#8DEE5F]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <Rocket className="h-7 w-7 text-[#8DEE5F] mb-3" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#60A5FA]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <Rocket className="h-7 w-7 text-[#60A5FA] mb-3" />
               <span className="text-3xl font-extrabold text-white">
                 {founder.metrics.exits}
               </span>
@@ -143,21 +143,21 @@ export function FounderBentoGrid({
                   href={`/startups/${startup.id}`}
                   className="block group h-full"
                 >
-                  <div className="glass-panel rounded-[2rem] p-8 flex flex-col h-full relative group-hover:border-[#00C6D8]/30 group-hover:shadow-[0_0_30px_rgba(0,198,216,0.1)] transition-all duration-500 overflow-hidden group-hover:-translate-y-1">
+                  <div className="glass-panel rounded-[2rem] p-8 flex flex-col h-full relative group-hover:border-[#38BDF8]/30 group-hover:shadow-[0_0_30px_rgba(56,189,248,0.1)] transition-all duration-500 overflow-hidden group-hover:-translate-y-1">
                     <div className="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <ArrowUpRight className="h-5 w-5 text-[#00C6D8]" />
+                      <ArrowUpRight className="h-5 w-5 text-[#38BDF8]" />
                     </div>
 
                     <div className="flex justify-between items-start mb-6 relative z-10">
-                      <div className="h-14 w-14 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center text-2xl font-black text-transparent bg-clip-text bg-gradient-to-br from-[#00C6D8] to-[#8DEE5F] shadow-inner">
+                      <div className="h-14 w-14 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center text-2xl font-black text-transparent bg-clip-text bg-gradient-to-br from-[#38BDF8] to-[#2563EB] shadow-inner">
                         {startup.name.charAt(0)}
                       </div>
                       <span
                         className={`text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full font-bold border ${
                           startup.status === "Active"
-                            ? "bg-[#8DEE5F]/10 text-[#8DEE5F] border-[#8DEE5F]/20"
+                            ? "bg-[#60A5FA]/10 text-[#60A5FA] border-[#60A5FA]/20"
                             : startup.status === "Acquired"
-                              ? "bg-[#00C6D8]/10 text-[#00C6D8] border-[#00C6D8]/20"
+                              ? "bg-[#38BDF8]/10 text-[#38BDF8] border-[#38BDF8]/20"
                               : "bg-white/5 text-zinc-400 border-white/10"
                         }`}
                       >
@@ -170,11 +170,11 @@ export function FounderBentoGrid({
                         <h4 className="text-xl font-extrabold text-white tracking-tight">
                           {startup.name}
                         </h4>
-                        <span className="text-[10px] font-bold text-[#00C6D8] bg-[#00C6D8]/10 px-1.5 py-0.5 rounded-full border border-[#00C6D8]/20">
+                        <span className="text-[10px] font-bold text-[#38BDF8] bg-[#38BDF8]/10 px-1.5 py-0.5 rounded-full border border-[#38BDF8]/20">
                           {startup.username}
                         </span>
                       </div>
-                      <p className="text-xs font-bold text-[#00C6D8] uppercase tracking-widest mt-1 mb-4">
+                      <p className="text-xs font-bold text-[#38BDF8] uppercase tracking-widest mt-1 mb-4">
                         {startup.role}
                       </p>
 
@@ -191,7 +191,7 @@ export function FounderBentoGrid({
                               Raised
                             </span>
                             <span
-                              className={`font-extrabold text-[#8DEE5F] mt-0.5 ${!hasAccess ? "blur-sm select-none" : ""}`}
+                              className={`font-extrabold text-[#60A5FA] mt-0.5 ${!hasAccess ? "blur-sm select-none" : ""}`}
                             >
                               {hasAccess ? startup.metrics.raised : "$X.XM"}
                             </span>

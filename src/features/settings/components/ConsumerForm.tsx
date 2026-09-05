@@ -102,7 +102,7 @@ export function ConsumerForm() {
               </div>
               <button
                 type="button"
-                className="text-xs font-bold text-[#00C6D8] hover:underline"
+                className="text-xs font-bold text-[#38BDF8] hover:underline"
               >
                 Edit
               </button>

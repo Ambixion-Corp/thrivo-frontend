@@ -61,7 +61,7 @@ export function Inbox() {
                   />
                 </div>
                 {conv.unreadCount > 0 && (
-                  <div className="absolute -top-1 -right-1 w-5 h-5 bg-[#00C6D8] text-black text-[10px] font-bold flex items-center justify-center rounded-full">
+                  <div className="absolute -top-1 -right-1 w-5 h-5 bg-[#38BDF8] text-black text-[10px] font-bold flex items-center justify-center rounded-full">
                     {conv.unreadCount}
                   </div>
                 )}
@@ -136,7 +136,7 @@ export function Inbox() {
                       <div
                         className={`max-w-[70%] rounded-2xl px-5 py-3 ${
                           isMe
-                            ? "bg-[#00C6D8] text-black rounded-br-sm"
+                            ? "bg-[#38BDF8] text-black rounded-br-sm"
                             : "bg-zinc-800 text-white rounded-bl-sm"
                         }`}
                       >
@@ -165,12 +165,12 @@ export function Inbox() {
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder="Message..."
-                  className="w-full bg-zinc-900 border border-zinc-800 rounded-full pl-5 pr-12 py-3 text-sm text-white focus:outline-none focus:border-[#00C6D8]/50 transition-colors"
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-full pl-5 pr-12 py-3 text-sm text-white focus:outline-none focus:border-[#38BDF8]/50 transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={!inputText.trim()}
-                  className="absolute right-2 w-8 h-8 flex items-center justify-center rounded-full bg-[#00C6D8] text-black disabled:opacity-50 disabled:bg-zinc-700"
+                  className="absolute right-2 w-8 h-8 flex items-center justify-center rounded-full bg-[#38BDF8] text-black disabled:opacity-50 disabled:bg-zinc-700"
                 >
                   <Send className="w-4 h-4" />
                 </button>

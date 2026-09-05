@@ -33,10 +33,10 @@ export function StartupForm() {
       {/* Pitch Deck Section */}
       <div className="space-y-4">
         <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-          <Presentation className="w-5 h-5 text-[#00C6D8]" />
+          <Presentation className="w-5 h-5 text-[#38BDF8]" />
           Pitch Deck
         </h3>
-        <div className="border-2 border-dashed border-border hover:border-[#00C6D8]/50 transition-colors rounded-2xl p-8 flex flex-col items-center justify-center text-center bg-card/30">
+        <div className="border-2 border-dashed border-border hover:border-[#38BDF8]/50 transition-colors rounded-2xl p-8 flex flex-col items-center justify-center text-center bg-card/30">
           <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-4">
             <Presentation className="h-8 w-8 text-muted-foreground" />
           </div>
@@ -49,7 +49,7 @@ export function StartupForm() {
           </p>
           <button
             type="button"
-            className="px-6 py-2.5 rounded-xl bg-foreground text-background text-sm font-bold hover:bg-[#00C6D8] transition-colors"
+            className="px-6 py-2.5 rounded-xl bg-foreground text-background text-sm font-bold hover:bg-[#38BDF8] transition-colors"
           >
             Select File
           </button>
@@ -60,7 +60,7 @@ export function StartupForm() {
       <div className="space-y-4 pt-4 border-t border-border/50">
         <div className="space-y-1">
           <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <Activity className="w-5 h-5 text-[#8DEE5F]" />
+            <Activity className="w-5 h-5 text-[#60A5FA]" />
             Public Metrics
           </h3>
           <p className="text-sm text-muted-foreground">
@@ -73,7 +73,7 @@ export function StartupForm() {
             <label className="text-sm font-medium text-foreground flex items-center gap-2">
               Current Stage
             </label>
-            <select className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#8DEE5F]/50 transition-all appearance-none">
+            <select className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/50 transition-all appearance-none">
               <option>Pre-Seed</option>
               <option>Seed</option>
               <option>Series A</option>
@@ -87,7 +87,7 @@ export function StartupForm() {
             <input
               type="text"
               defaultValue="$0"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#8DEE5F]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/50 transition-all"
             />
           </div>
         </div>
@@ -97,7 +97,7 @@ export function StartupForm() {
       <div className="space-y-4 pt-4 border-t border-border/50">
         <div className="space-y-1">
           <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[#00C6D8]" />
+            <TrendingUp className="w-5 h-5 text-[#38BDF8]" />
             Private Financials
           </h3>
           <p className="text-sm text-muted-foreground">
@@ -116,7 +116,7 @@ export function StartupForm() {
               type="text"
               defaultValue="$0"
               placeholder="$10,000"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
           <div className="space-y-2">
@@ -128,7 +128,7 @@ export function StartupForm() {
               type="text"
               defaultValue="$0"
               placeholder="$50"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
           <div className="space-y-2">
@@ -140,7 +140,7 @@ export function StartupForm() {
               type="text"
               defaultValue="0%"
               placeholder="2.5%"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
         </div>
@@ -148,14 +148,14 @@ export function StartupForm() {
 
       <div className="flex items-center justify-end gap-4 pt-4 border-t border-border/50">
         {isSaved && (
-          <span className="flex items-center gap-2 text-sm text-[#8DEE5F] animate-in fade-in slide-in-from-right-4">
+          <span className="flex items-center gap-2 text-sm text-[#60A5FA] animate-in fade-in slide-in-from-right-4">
             <CheckCircle2 className="w-4 h-4" /> Startup details saved
           </span>
         )}
         <button
           type="submit"
           disabled={isSaving}
-          className="rounded-xl bg-[#00C6D8] text-black px-6 py-2.5 text-sm font-bold hover:bg-[#8DEE5F] transition-colors shadow-lg shadow-[#00C6D8]/20 disabled:opacity-70 flex items-center gap-2"
+          className="rounded-xl bg-[#38BDF8] text-black px-6 py-2.5 text-sm font-bold hover:bg-[#60A5FA] transition-colors shadow-lg shadow-[#38BDF8]/20 disabled:opacity-70 flex items-center gap-2"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           {isSaving ? "Saving..." : "Save Startup Data"}

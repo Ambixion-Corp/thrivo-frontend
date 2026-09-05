@@ -66,7 +66,7 @@ export function SignupForm() {
       avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${firstName}`,
     });
 
-    router.push("/");
+    router.push("/feed");
   };
 
   return (
@@ -125,7 +125,7 @@ export function SignupForm() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="Satoshi"
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 focus:border-[#00C6D8]/50 transition-all placeholder:text-zinc-600"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
                   required
                 />
               </div>
@@ -142,7 +142,7 @@ export function SignupForm() {
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="Nakamoto"
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 focus:border-[#00C6D8]/50 transition-all placeholder:text-zinc-600"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
                   required
                 />
               </div>
@@ -161,7 +161,7 @@ export function SignupForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="founder@startup.com"
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 focus:border-[#00C6D8]/50 transition-all placeholder:text-zinc-600"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
                 required
               />
             </div>
@@ -179,14 +179,14 @@ export function SignupForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 focus:border-[#00C6D8]/50 transition-all placeholder:text-zinc-600"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
                 required
               />
             </div>
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] text-black py-3.5 text-sm font-extrabold hover:shadow-[0_0_20px_rgba(0,198,216,0.4)] transition-all duration-300 mt-6 flex items-center justify-center gap-2 group"
+              className="w-full rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black py-3.5 text-sm font-extrabold hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300 mt-6 flex items-center justify-center gap-2 group"
             >
               Continue
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -202,7 +202,7 @@ export function SignupForm() {
         >
           <div className="text-center mb-6">
             <h3 className="text-xl font-bold text-white mb-2">
-              How will you use Thrivo?
+              How will you use Unify?
             </h3>
             <p className="text-sm text-zinc-400 font-medium">
               Select your primary role. You can always change this later.
@@ -215,7 +215,7 @@ export function SignupForm() {
                 key={role.id}
                 className={`relative flex flex-col items-center justify-center p-6 rounded-2xl border cursor-pointer transition-all duration-300 group overflow-hidden ${
                   selectedRole === role.id
-                    ? "border-[#00C6D8] bg-[#00C6D8]/10 shadow-[0_0_20px_rgba(0,198,216,0.15)]"
+                    ? "border-[#38BDF8] bg-[#38BDF8]/10 shadow-[0_0_20px_rgba(56,189,248,0.15)]"
                     : "border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10"
                 }`}
               >
@@ -231,7 +231,7 @@ export function SignupForm() {
                 <div
                   className={`mb-3 p-3 rounded-xl transition-colors duration-300 ${
                     selectedRole === role.id
-                      ? "bg-[#00C6D8]/20 text-[#00C6D8]"
+                      ? "bg-[#38BDF8]/20 text-[#38BDF8]"
                       : "bg-white/10 text-zinc-300 group-hover:text-white"
                   }`}
                 >
@@ -251,7 +251,7 @@ export function SignupForm() {
                 <span
                   className={`text-[11px] font-medium text-center ${
                     selectedRole === role.id
-                      ? "text-[#00C6D8]"
+                      ? "text-[#38BDF8]"
                       : "text-zinc-500"
                   }`}
                 >
@@ -260,7 +260,7 @@ export function SignupForm() {
 
                 {/* Active glow */}
                 {selectedRole === role.id && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#00C6D8]/10 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#38BDF8]/10 to-transparent pointer-events-none" />
                 )}
               </label>
             ))}
@@ -277,7 +277,7 @@ export function SignupForm() {
             <button
               type="submit"
               disabled={!selectedRole}
-              className="flex-1 rounded-xl bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] text-black py-3.5 text-sm font-extrabold hover:shadow-[0_0_20px_rgba(0,198,216,0.4)] transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none"
+              className="flex-1 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black py-3.5 text-sm font-extrabold hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none"
             >
               Complete Signup
             </button>

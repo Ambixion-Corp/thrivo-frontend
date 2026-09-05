@@ -9,6 +9,8 @@ import {
   MoreHorizontal,
   Bookmark,
   Lock,
+  Sparkles,
+  DollarSign,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -46,16 +48,16 @@ export function FeedCard({ item, role = "founder" }: FeedCardProps) {
             href={`/founders/${item.founderId}`}
             className="flex items-center gap-3"
           >
-            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-[#00C6D8] to-[#8DEE5F] p-[1.5px]">
+            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[1.5px]">
               <div className="h-full w-full bg-[#0A0A0A] rounded-full flex items-center justify-center text-xs font-bold text-white overflow-hidden relative">
                 <span className="z-10">{item.founderName.charAt(0)}</span>
               </div>
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-white text-[14px] hover:text-[#00C6D8] transition-colors leading-none tracking-tight">
+              <span className="font-bold text-white text-[14px] hover:text-[#38BDF8] transition-colors leading-none tracking-tight">
                 {item.founderUsername}
               </span>
-              <span className="text-[11px] text-[#00C6D8] mt-0.5 font-medium tracking-wide">
+              <span className="text-[11px] text-[#38BDF8] mt-0.5 font-medium tracking-wide">
                 VERIFIED FOUNDER
               </span>
             </div>
@@ -89,13 +91,13 @@ export function FeedCard({ item, role = "founder" }: FeedCardProps) {
           {/* Top Badges */}
           <div className="absolute top-3 left-3 flex gap-2">
             <div className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#00C6D8] animate-pulse" />
+              <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
               <span className="text-[9px] font-bold text-white tracking-wider uppercase">
                 Live Demo
               </span>
             </div>
             {role === "investor" && item.ticketSize && (
-              <div className="px-2.5 py-1 rounded-full bg-[#00C6D8]/80 backdrop-blur-md flex items-center gap-1.5">
+              <div className="px-2.5 py-1 rounded-full bg-[#38BDF8]/80 backdrop-blur-md flex items-center gap-1.5">
                 <Target className="w-3 h-3 text-black" />
                 <span className="text-[9px] font-bold text-black tracking-wider uppercase">
                   {item.ticketSize}
@@ -191,7 +193,7 @@ export function FeedCard({ item, role = "founder" }: FeedCardProps) {
             {item.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[#00C6D8] text-[13px] hover:underline cursor-pointer"
+                className="text-[#38BDF8] text-[13px] hover:underline cursor-pointer"
               >
                 #{tag.replace(/\s+/g, "")}
               </span>
@@ -203,8 +205,39 @@ export function FeedCard({ item, role = "founder" }: FeedCardProps) {
             View all 48 comments
           </div>
 
+          {/* Role Specific Action Button */}
+          {role === "investor" && (
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="mt-3 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black font-extrabold text-xs flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(56,189,248,0.25)]"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              Request Data Room • {item.ticketSize || "Seed Allocation"}
+            </button>
+          )}
+
+          {role === "creator" && (
+            <Link
+              href="/checkout"
+              className="mt-3 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black font-extrabold text-xs flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(56,189,248,0.25)]"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Claim Creator Bounty • {item.bountyAmount || "$250"}
+            </Link>
+          )}
+
+          {role === "consumer" && (
+            <Link
+              href="/checkout"
+              className="mt-3 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black font-extrabold text-xs flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(56,189,248,0.25)]"
+            >
+              <DollarSign className="w-3.5 h-3.5" />
+              Pre-Order Early Access • {item.price || "$29"}
+            </Link>
+          )}
+
           {/* Timestamp */}
-          <div className="text-[10px] text-muted-foreground uppercase mt-2 tracking-wide">
+          <div className="text-[10px] text-muted-foreground uppercase mt-2.5 tracking-wide">
             2 hours ago
           </div>
         </div>

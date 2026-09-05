@@ -33,7 +33,7 @@ export default function CheckoutPage({
       {/* Left Panel: Product/Order Summary (Dark) */}
       <div className="w-full lg:w-[45%] xl:w-1/2 p-6 md:p-12 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden flex flex-col">
         {/* Subtle background glow */}
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-purple-900/20 to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-900/20 to-transparent pointer-events-none" />
 
         <Link
           href="/"

@@ -28,7 +28,7 @@ export function FounderProfile({ id }: FounderProfileProps) {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="w-8 h-8 rounded-full border-4 border-muted border-t-[#00C6D8] animate-spin" />
+        <div className="w-8 h-8 rounded-full border-4 border-muted border-t-[#38BDF8] animate-spin" />
       </div>
     );
   }
@@ -45,7 +45,7 @@ export function FounderProfile({ id }: FounderProfileProps) {
     <div className="w-full max-w-4xl mx-auto py-8 px-4 sm:px-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-12">
-        <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-zinc-800 bg-zinc-900 shrink-0 shadow-[0_0_30px_rgba(0,198,216,0.2)]">
+        <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-zinc-800 bg-zinc-900 shrink-0 shadow-[0_0_30px_rgba(56,189,248,0.2)]">
           <Image
             src={founder.avatar}
             alt={founder.name}
@@ -59,7 +59,7 @@ export function FounderProfile({ id }: FounderProfileProps) {
           <h1 className="text-3xl font-extrabold text-white tracking-tight mb-2">
             {founder.name}
           </h1>
-          <p className="text-[#00C6D8] font-semibold mb-4">
+          <p className="text-[#38BDF8] font-semibold mb-4">
             {founder.username}
           </p>
           <p className="text-zinc-400 max-w-xl mx-auto md:mx-0 mb-6 leading-relaxed">
@@ -101,7 +101,7 @@ export function FounderProfile({ id }: FounderProfileProps) {
           {activeTab === "startups" && (
             <motion.div
               layoutId="tab-indicator"
-              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#00C6D8]"
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#38BDF8]"
             />
           )}
         </button>
@@ -113,7 +113,7 @@ export function FounderProfile({ id }: FounderProfileProps) {
           {activeTab === "about" && (
             <motion.div
               layoutId="tab-indicator"
-              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#00C6D8]"
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#38BDF8]"
             />
           )}
         </button>
@@ -128,8 +128,8 @@ export function FounderProfile({ id }: FounderProfileProps) {
               className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-6 hover:border-zinc-700 transition-colors"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00C6D8]/20 to-[#8DEE5F]/20 border border-white/10 flex items-center justify-center">
-                  <Building className="w-6 h-6 text-[#00C6D8]" />
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#38BDF8]/20 to-[#2563EB]/20 border border-white/10 flex items-center justify-center">
+                  <Building className="w-6 h-6 text-[#38BDF8]" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-white">
@@ -148,7 +148,7 @@ export function FounderProfile({ id }: FounderProfileProps) {
                 {startup.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] font-bold uppercase tracking-wider text-[#00C6D8] bg-[#00C6D8]/10 px-2 py-1 rounded-md"
+                    className="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8] bg-[#38BDF8]/10 px-2 py-1 rounded-md"
                   >
                     {tag}
                   </span>
@@ -166,7 +166,7 @@ export function FounderProfile({ id }: FounderProfileProps) {
                   </p>
                 </div>
                 {user?.role === "investor" ? (
-                  <button className="px-4 py-2 bg-[#00C6D8] text-black font-bold text-xs rounded-lg hover:bg-[#00C6D8]/90 transition-colors">
+                  <button className="px-4 py-2 bg-[#38BDF8] text-black font-bold text-xs rounded-lg hover:bg-[#38BDF8]/90 transition-colors">
                     View Deck
                   </button>
                 ) : (

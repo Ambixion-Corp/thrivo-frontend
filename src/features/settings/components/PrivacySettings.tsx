@@ -22,16 +22,16 @@ export function PrivacySettings() {
 
   return (
     <div className="space-y-8">
-      <div className="bg-[#00C6D8]/5 border border-[#00C6D8]/20 rounded-2xl p-6 flex flex-col md:flex-row gap-6 items-start md:items-center">
-        <div className="h-12 w-12 rounded-full bg-[#00C6D8]/10 flex items-center justify-center shrink-0">
-          <ShieldAlert className="w-6 h-6 text-[#00C6D8]" />
+      <div className="bg-[#38BDF8]/5 border border-[#38BDF8]/20 rounded-2xl p-6 flex flex-col md:flex-row gap-6 items-start md:items-center">
+        <div className="h-12 w-12 rounded-full bg-[#38BDF8]/10 flex items-center justify-center shrink-0">
+          <ShieldAlert className="w-6 h-6 text-[#38BDF8]" />
         </div>
         <div>
           <h3 className="text-lg font-bold text-foreground mb-1">
             Data Protection (DPDP Ready)
           </h3>
           <p className="text-sm text-muted-foreground">
-            Thrivo automatically encrypts your sensitive metrics using AES-256.
+            Unify automatically encrypts your sensitive metrics using AES-256.
             You have full control over who can view your financial traction.
           </p>
         </div>
@@ -57,7 +57,7 @@ export function PrivacySettings() {
             type="button"
             onClick={() => setRequireNda(!requireNda)}
             className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-              requireNda ? "bg-[#00C6D8]" : "bg-muted"
+              requireNda ? "bg-[#38BDF8]" : "bg-muted"
             }`}
           >
             <span
@@ -93,7 +93,7 @@ export function PrivacySettings() {
 
       <div className="flex items-center justify-end gap-4 pt-4 border-t border-border/50">
         {isSaved && (
-          <span className="flex items-center gap-2 text-sm text-[#8DEE5F] animate-in fade-in slide-in-from-right-4">
+          <span className="flex items-center gap-2 text-sm text-[#60A5FA] animate-in fade-in slide-in-from-right-4">
             <CheckCircle2 className="w-4 h-4" /> Privacy settings updated
           </span>
         )}

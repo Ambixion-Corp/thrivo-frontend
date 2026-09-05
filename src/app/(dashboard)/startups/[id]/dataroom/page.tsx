@@ -84,7 +84,7 @@ export default function DataRoomVaultPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
           <h1 className="text-3xl font-extrabold text-foreground tracking-tight mb-2 flex items-center gap-3">
-            <Lock className="w-6 h-6 text-[#00C6D8]" />
+            <Lock className="w-6 h-6 text-[#38BDF8]" />
             Secure Data Room
           </h1>
           <p className="text-muted-foreground">
@@ -94,7 +94,7 @@ export default function DataRoomVaultPage() {
 
         <Link
           href="/messages/founder-id-123"
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-background font-bold rounded-xl hover:bg-[#00C6D8] hover:text-black transition-all shadow-[0_0_20px_rgba(0,198,216,0.2)]"
+          className="flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-background font-bold rounded-xl hover:bg-[#38BDF8] hover:text-black transition-all shadow-[0_0_20px_rgba(56,189,248,0.2)]"
         >
           <MessagesSquare className="w-5 h-5" /> Negotiate Deal
         </Link>
@@ -108,7 +108,7 @@ export default function DataRoomVaultPage() {
             <div className="aspect-video w-full bg-[#0a0a0a] rounded-[22px] relative overflow-hidden flex items-center justify-center border border-white/5">
               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
               <div className="text-center relative z-10">
-                <h2 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] mb-4">
+                <h2 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#2563EB] mb-4">
                   Pitch Deck Viewer
                 </h2>
                 <p className="text-muted-foreground font-medium flex items-center justify-center gap-2">
@@ -176,7 +176,7 @@ export default function DataRoomVaultPage() {
                   className="group flex items-center justify-between p-3 rounded-xl hover:bg-secondary/50 border border-transparent hover:border-border transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground group-hover:text-[#00C6D8] group-hover:bg-[#00C6D8]/10 transition-colors">
+                    <div className="h-10 w-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground group-hover:text-[#38BDF8] group-hover:bg-[#38BDF8]/10 transition-colors">
                       <doc.icon className="w-5 h-5" />
                     </div>
                     <div>

@@ -6,7 +6,7 @@ export default async function InvestorProfilePage() {
   return (
     <div className="py-8 w-full max-w-4xl mx-auto px-4 sm:px-6">
       <div className="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-8 mb-8 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-r from-[#00C6D8]/20 to-transparent"></div>
+        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-r from-[#38BDF8]/20 to-transparent"></div>
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-6">
@@ -23,14 +23,14 @@ export default async function InvestorProfilePage() {
                 Alice Wonderland
               </h1>
               <div className="flex items-center gap-2 mt-2">
-                <span className="text-sm font-bold text-[#00C6D8] uppercase tracking-widest">
+                <span className="text-sm font-bold text-[#38BDF8] uppercase tracking-widest">
                   Partner @ Sequoia
                 </span>
               </div>
             </div>
           </div>
           <div className="flex items-center gap-3 w-full md:w-auto">
-            <button className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-[#00C6D8] text-black font-bold text-sm rounded-xl hover:bg-[#00C6D8]/80 transition-colors">
+            <button className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-[#38BDF8] text-black font-bold text-sm rounded-xl hover:bg-[#38BDF8]/80 transition-colors">
               <MessageCircle className="w-4 h-4" /> Message
             </button>
           </div>
@@ -66,7 +66,7 @@ export default async function InvestorProfilePage() {
               </p>
               <Link
                 href="#"
-                className="text-xs font-bold text-[#00C6D8] flex items-center gap-1 hover:underline"
+                className="text-xs font-bold text-[#38BDF8] flex items-center gap-1 hover:underline"
               >
                 View Portfolio <ExternalLink className="w-3 h-3" />
               </Link>

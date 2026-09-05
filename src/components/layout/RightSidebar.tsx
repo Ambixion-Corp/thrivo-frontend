@@ -16,7 +16,7 @@ export function RightSidebar() {
       {/* Collapse Toggle Button */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute -left-3.5 top-5 bg-background border border-border rounded-full p-1.5 shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:bg-secondary hover:text-[#00C6D8] text-foreground transition-all z-50 flex items-center justify-center"
+        className="absolute -left-3.5 top-5 bg-background border border-border rounded-full p-1.5 shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:bg-secondary hover:text-[#38BDF8] text-foreground transition-all z-50 flex items-center justify-center"
       >
         {isCollapsed ? (
           <ChevronLeft className="w-3.5 h-3.5" />
@@ -34,7 +34,7 @@ export function RightSidebar() {
             Trending
           </h2>
         ) : (
-          <TrendingUp className="h-5 w-5 text-[#00C6D8]" />
+          <TrendingUp className="h-5 w-5 text-[#38BDF8]" />
         )}
       </div>
 
@@ -47,7 +47,7 @@ export function RightSidebar() {
         >
           {!isCollapsed && (
             <div className="flex items-center gap-2 mb-4 text-sm font-medium text-muted-foreground">
-              <TrendingUp className="h-4 w-4 text-[#00C6D8]" />
+              <TrendingUp className="h-4 w-4 text-[#38BDF8]" />
               Hot Startups
             </div>
           )}
@@ -57,12 +57,12 @@ export function RightSidebar() {
                 key={i}
                 className={`flex items-start gap-3 group cursor-pointer ${isCollapsed ? "justify-center" : ""}`}
               >
-                <div className="h-10 w-10 shrink-0 rounded-md bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#00C6D8]/50 transition-colors">
+                <div className="h-10 w-10 shrink-0 rounded-md bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#38BDF8]/50 transition-colors">
                   <span className="text-xs font-bold">S{i}</span>
                 </div>
                 {!isCollapsed && (
                   <div className="flex flex-col flex-1 overflow-hidden">
-                    <span className="text-sm font-semibold text-foreground group-hover:text-[#00C6D8] truncate transition-colors">
+                    <span className="text-sm font-semibold text-foreground group-hover:text-[#38BDF8] truncate transition-colors">
                       Startup Name {i}
                     </span>
                     <span className="text-xs text-muted-foreground truncate">
@@ -89,7 +89,7 @@ export function RightSidebar() {
         >
           {!isCollapsed && (
             <div className="flex items-center gap-2 mb-4 text-sm font-medium text-muted-foreground">
-              <Users className="h-4 w-4 text-[#8DEE5F]" />
+              <Users className="h-4 w-4 text-[#60A5FA]" />
               Connects
             </div>
           )}
@@ -99,12 +99,12 @@ export function RightSidebar() {
                 key={i}
                 className={`flex items-center gap-3 group cursor-pointer ${isCollapsed ? "justify-center" : ""}`}
               >
-                <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-white/5 flex items-center justify-center">
+                <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-br from-blue-500/20 to-sky-500/20 border border-white/5 flex items-center justify-center">
                   <span className="text-xs font-bold">U{i}</span>
                 </div>
                 {!isCollapsed && (
                   <div className="flex flex-col flex-1 overflow-hidden">
-                    <span className="text-sm font-semibold text-foreground group-hover:text-[#8DEE5F] truncate transition-colors">
+                    <span className="text-sm font-semibold text-foreground group-hover:text-[#60A5FA] truncate transition-colors">
                       Investor Name {i}
                     </span>
                     <span className="text-xs text-muted-foreground truncate">

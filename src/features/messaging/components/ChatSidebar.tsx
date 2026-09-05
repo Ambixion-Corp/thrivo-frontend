@@ -28,10 +28,10 @@ export function ChatSidebar({
               key={conv.id}
               onClick={() => onSelect(conv.id)}
               className={`w-full text-left p-4 flex items-start gap-3 transition-colors border-b border-border/10 ${
-                isSelected ? "bg-[#00C6D8]/10" : "hover:bg-muted/50"
+                isSelected ? "bg-[#38BDF8]/10" : "hover:bg-muted/50"
               }`}
             >
-              <div className="h-12 w-12 rounded-full bg-gradient-to-tr from-[#00C6D8] to-[#8DEE5F] p-[1.5px] shrink-0">
+              <div className="h-12 w-12 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[1.5px] shrink-0">
                 <div className="h-full w-full rounded-full bg-background flex items-center justify-center font-bold text-sm">
                   {conv.participant.avatarInitials}
                 </div>
@@ -43,7 +43,7 @@ export function ChatSidebar({
                     <h3 className="font-semibold text-foreground truncate">
                       {conv.participant.name}
                     </h3>
-                    <span className="text-[10px] text-[#00C6D8] font-bold">
+                    <span className="text-[10px] text-[#38BDF8] font-bold">
                       {conv.participant.username}
                     </span>
                   </div>
@@ -65,7 +65,7 @@ export function ChatSidebar({
                   </p>
 
                   {conv.unreadCount > 0 && !isSelected && (
-                    <div className="h-5 w-5 rounded-full bg-[#00C6D8] flex items-center justify-center text-[10px] font-bold text-black shrink-0">
+                    <div className="h-5 w-5 rounded-full bg-[#38BDF8] flex items-center justify-center text-[10px] font-bold text-black shrink-0">
                       {conv.unreadCount}
                     </div>
                   )}

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Thrivo - Make it Matter",
+  title: "Unify - Make it Matter",
   description:
     "The unified platform connecting founders, creators, investors, and consumers.",
 };

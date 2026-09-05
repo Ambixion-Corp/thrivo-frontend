@@ -35,13 +35,13 @@ export default function StartupsPage() {
               <div className="w-16 h-16 rounded-2xl overflow-hidden bg-black relative border-2 border-zinc-800">
                 <Image
                   src="/startup_feed_1.png"
-                  alt="Thrivo"
+                  alt="Unify"
                   fill
                   className="object-cover"
                 />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white">Thrivo</h3>
+                <h3 className="text-xl font-bold text-white">Unify</h3>
                 <p className="text-sm text-zinc-400">
                   The OS for Entrepreneurship
                 </p>
@@ -63,7 +63,7 @@ export default function StartupsPage() {
               <p className="text-xs text-zinc-500 font-bold uppercase tracking-widest mb-1">
                 Investor Match
               </p>
-              <p className="text-2xl font-bold text-[#8DEE5F]">12</p>
+              <p className="text-2xl font-bold text-[#60A5FA]">12</p>
             </div>
           </div>
 
@@ -76,7 +76,7 @@ export default function StartupsPage() {
             </Link>
             <Link
               href="/startups/1/analytics"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-[#00C6D8] text-black font-bold text-sm rounded-xl hover:bg-[#00C6D8]/80 transition-colors"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-[#38BDF8] text-black font-bold text-sm rounded-xl hover:bg-[#38BDF8]/80 transition-colors"
             >
               <BarChart2 className="w-4 h-4" /> Analytics
             </Link>

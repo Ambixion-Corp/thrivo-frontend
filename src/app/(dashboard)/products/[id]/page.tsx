@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <Suspense
           fallback={
             <div className="h-[60vh] rounded-[2rem] bg-white/5 border border-white/10 animate-pulse flex items-center justify-center">
-              <Loader2 className="w-8 h-8 text-[#00C6D8] animate-spin" />
+              <Loader2 className="w-8 h-8 text-[#38BDF8] animate-spin" />
             </div>
           }
         >

@@ -73,22 +73,22 @@ export function NotificationDropdown() {
   const getIcon = (type: Notification["type"]) => {
     switch (type) {
       case "network":
-        return <Users className="w-4 h-4 text-purple-400" />;
+        return <Users className="w-4 h-4 text-blue-400" />;
       case "creator":
-        return <DollarSign className="w-4 h-4 text-[#8DEE5F]" />;
+        return <DollarSign className="w-4 h-4 text-[#60A5FA]" />;
       case "founder":
-        return <Briefcase className="w-4 h-4 text-[#00C6D8]" />;
+        return <Briefcase className="w-4 h-4 text-[#38BDF8]" />;
     }
   };
 
   const getGradient = (type: Notification["type"]) => {
     switch (type) {
       case "network":
-        return "from-purple-500/20 to-pink-500/20 border-purple-500/30";
+        return "from-blue-500/20 to-sky-500/20 border-blue-500/30";
       case "creator":
-        return "from-[#8DEE5F]/20 to-emerald-400/20 border-[#8DEE5F]/30";
+        return "from-[#60A5FA]/20 to-emerald-400/20 border-[#60A5FA]/30";
       case "founder":
-        return "from-[#00C6D8]/20 to-blue-500/20 border-[#00C6D8]/30";
+        return "from-[#38BDF8]/20 to-blue-500/20 border-[#38BDF8]/30";
     }
   };
 
@@ -114,8 +114,8 @@ export function NotificationDropdown() {
         {/* Unread Badge */}
         {unreadCount > 0 && (
           <span className="absolute top-2 right-2.5 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8DEE5F] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#8DEE5F]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#60A5FA] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#60A5FA]"></span>
           </span>
         )}
       </button>
@@ -150,7 +150,7 @@ export function NotificationDropdown() {
                     className={`block p-4 hover:bg-white/[0.03] transition-colors relative group ${notif.read ? "opacity-75" : ""}`}
                   >
                     {!notif.read && (
-                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#8DEE5F]" />
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#60A5FA]" />
                     )}
 
                     <div className="flex gap-4 items-start pl-2">

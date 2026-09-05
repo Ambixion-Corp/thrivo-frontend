@@ -5,7 +5,7 @@ export default async function CreatorProfilePage() {
   return (
     <div className="py-8 w-full max-w-4xl mx-auto px-4 sm:px-6">
       <div className="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-8 mb-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#8DEE5F]/10 to-transparent blur-3xl"></div>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#60A5FA]/10 to-transparent blur-3xl"></div>
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-6">
@@ -21,13 +21,13 @@ export default async function CreatorProfilePage() {
               <h1 className="text-3xl font-bold text-white tracking-tight">
                 Leon Scott
               </h1>
-              <p className="text-[#8DEE5F] font-bold text-sm mt-1">@leon_hw</p>
+              <p className="text-[#60A5FA] font-bold text-sm mt-1">@leon_hw</p>
               <div className="flex items-center gap-3 mt-3">
                 <span className="flex items-center gap-1 text-xs font-bold text-zinc-400 bg-zinc-800 px-2 py-1 rounded-md">
                   <MonitorPlay className="w-3 h-3 text-red-500" /> 500k
                 </span>
                 <span className="flex items-center gap-1 text-xs font-bold text-zinc-400 bg-zinc-800 px-2 py-1 rounded-md">
-                  <Camera className="w-3 h-3 text-pink-500" /> 390k
+                  <Camera className="w-3 h-3 text-sky-500" /> 390k
                 </span>
               </div>
             </div>
@@ -60,7 +60,7 @@ export default async function CreatorProfilePage() {
                   <span className="text-sm font-medium text-white">
                     Dedicated Short
                   </span>
-                  <span className="text-sm font-bold text-[#8DEE5F]">
+                  <span className="text-sm font-bold text-[#60A5FA]">
                     $1.2k
                   </span>
                 </div>
@@ -68,7 +68,7 @@ export default async function CreatorProfilePage() {
                   <span className="text-sm font-medium text-white">
                     YouTube Integration
                   </span>
-                  <span className="text-sm font-bold text-[#8DEE5F]">
+                  <span className="text-sm font-bold text-[#60A5FA]">
                     $2.5k
                   </span>
                 </div>

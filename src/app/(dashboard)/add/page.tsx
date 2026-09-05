@@ -17,7 +17,7 @@ export default function CreatePitchPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] w-full flex items-center justify-center p-4 sm:p-8 relative">
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[500px] bg-gradient-to-tr from-[#00C6D8]/10 to-[#8DEE5F]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[500px] bg-gradient-to-tr from-[#38BDF8]/10 to-[#60A5FA]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
 
       <div className="w-full max-w-2xl bg-black/60 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-6 sm:p-10 relative z-10 shadow-2xl">
         <div className="flex items-center justify-between mb-8">
@@ -40,7 +40,7 @@ export default function CreatePitchPage() {
         {/* Progress Bar */}
         <div className="w-full h-2 bg-white/5 rounded-full mb-10 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] rounded-full transition-all duration-500 ease-out"
+            className="h-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB] rounded-full transition-all duration-500 ease-out"
             style={{ width: `${(step / 3) * 100}%` }}
           />
         </div>
@@ -53,12 +53,12 @@ export default function CreatePitchPage() {
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Rocket className="h-5 w-5 text-[#00C6D8]" />
+                <Rocket className="h-5 w-5 text-[#38BDF8]" />
               </div>
               <input
                 type="text"
-                placeholder="e.g. Thrivo"
-                className="w-full pl-12 pr-4 py-3.5 bg-black/50 border border-white/10 rounded-xl text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all text-lg font-medium shadow-inner"
+                placeholder="e.g. Unify"
+                className="w-full pl-12 pr-4 py-3.5 bg-black/50 border border-white/10 rounded-xl text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all text-lg font-medium shadow-inner"
               />
             </div>
           </div>
@@ -69,12 +69,12 @@ export default function CreatePitchPage() {
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Target className="h-5 w-5 text-[#8DEE5F]" />
+                <Target className="h-5 w-5 text-[#60A5FA]" />
               </div>
               <input
                 type="text"
                 placeholder="The OS for Entrepreneurship"
-                className="w-full pl-12 pr-4 py-3.5 bg-black/50 border border-white/10 rounded-xl text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#8DEE5F]/50 transition-all text-lg font-medium shadow-inner"
+                className="w-full pl-12 pr-4 py-3.5 bg-black/50 border border-white/10 rounded-xl text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/50 transition-all text-lg font-medium shadow-inner"
               />
             </div>
           </div>
@@ -100,9 +100,9 @@ export default function CreatePitchPage() {
             <label className="block text-sm font-bold text-zinc-300 uppercase tracking-widest mb-2">
               Pitch Deck (Confidential)
             </label>
-            <button className="w-full h-32 border-2 border-dashed border-white/10 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-[#00C6D8]/50 hover:bg-[#00C6D8]/5 transition-all group">
+            <button className="w-full h-32 border-2 border-dashed border-white/10 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-[#38BDF8]/50 hover:bg-[#38BDF8]/5 transition-all group">
               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Upload className="w-5 h-5 text-zinc-400 group-hover:text-[#00C6D8]" />
+                <Upload className="w-5 h-5 text-zinc-400 group-hover:text-[#38BDF8]" />
               </div>
               <span className="text-sm font-medium text-zinc-500 group-hover:text-zinc-300">
                 Click to upload PDF

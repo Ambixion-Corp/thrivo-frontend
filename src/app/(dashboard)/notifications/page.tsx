@@ -14,8 +14,8 @@ export default function NotificationsPage() {
       text: "Sequoia Capital requested access to your data room.",
       time: "2h ago",
       icon: FolderLock,
-      color: "text-[#00C6D8]",
-      bg: "bg-[#00C6D8]/20",
+      color: "text-[#38BDF8]",
+      bg: "bg-[#38BDF8]/20",
     },
     {
       id: 2,
@@ -23,8 +23,8 @@ export default function NotificationsPage() {
       text: "Mia Chang sent you a message.",
       time: "4h ago",
       icon: MessageSquare,
-      color: "text-[#8DEE5F]",
-      bg: "bg-[#8DEE5F]/20",
+      color: "text-[#60A5FA]",
+      bg: "bg-[#60A5FA]/20",
     },
     {
       id: 3,
@@ -62,7 +62,7 @@ export default function NotificationsPage() {
             </p>
           </div>
         </div>
-        <button className="text-sm font-bold text-[#00C6D8] hover:text-[#00C6D8]/80 transition-colors">
+        <button className="text-sm font-bold text-[#38BDF8] hover:text-[#38BDF8]/80 transition-colors">
           Mark all as read
         </button>
       </div>
@@ -79,14 +79,14 @@ export default function NotificationsPage() {
               <notif.icon className={`w-5 h-5 ${notif.color}`} />
             </div>
             <div className="flex-1 pt-1">
-              <p className="text-sm font-medium text-white group-hover:text-[#00C6D8] transition-colors">
+              <p className="text-sm font-medium text-white group-hover:text-[#38BDF8] transition-colors">
                 {notif.text}
               </p>
               <p className="text-xs text-zinc-500 font-bold mt-1">
                 {notif.time}
               </p>
             </div>
-            <div className="w-2 h-2 rounded-full bg-[#00C6D8] mt-2"></div>
+            <div className="w-2 h-2 rounded-full bg-[#38BDF8] mt-2"></div>
           </div>
         ))}
       </div>

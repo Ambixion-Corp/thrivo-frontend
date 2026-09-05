@@ -55,15 +55,15 @@ export function RequestAccessModal({
               </button>
 
               <div className="p-8">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#00C6D8]/20 to-[#8DEE5F]/20 flex items-center justify-center mb-6">
-                  <ShieldCheck className="w-8 h-8 text-[#00C6D8]" />
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#38BDF8]/20 to-[#2563EB]/20 flex items-center justify-center mb-6">
+                  <ShieldCheck className="w-8 h-8 text-[#38BDF8]" />
                 </div>
 
                 <h2 className="text-2xl font-extrabold text-foreground tracking-tight mb-2">
                   Request Data Room Access
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  To ensure a high signal-to-noise ratio for founders, Thrivo
+                  To ensure a high signal-to-noise ratio for founders, Unify
                   requires investors to stake platform credits in Escrow to view
                   sensitive metrics.
                 </p>
@@ -85,7 +85,7 @@ export function RequestAccessModal({
                   disabled={isStaking}
                   className="w-full relative group overflow-hidden rounded-xl bg-foreground text-background font-bold text-lg py-4 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:hover:scale-100"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] opacity-0 group-hover:opacity-10 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#2563EB] opacity-0 group-hover:opacity-10 transition-opacity" />
                   {isStaking ? (
                     <span className="flex items-center justify-center gap-2">
                       <Loader2 className="w-5 h-5 animate-spin" />

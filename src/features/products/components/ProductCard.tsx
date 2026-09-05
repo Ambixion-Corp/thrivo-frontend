@@ -57,10 +57,10 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="p-6 flex flex-col flex-1 relative z-20 bg-[#0A0A0A]">
         <div className="flex items-start justify-between gap-4 mb-2">
           <div>
-            <p className="text-sm font-bold text-[#00C6D8] mb-1">
+            <p className="text-sm font-bold text-[#38BDF8] mb-1">
               {product.startupName}
             </p>
-            <h3 className="text-xl font-bold text-white leading-tight group-hover:text-[#8DEE5F] transition-colors">
+            <h3 className="text-xl font-bold text-white leading-tight group-hover:text-[#60A5FA] transition-colors">
               {product.name}
             </h3>
           </div>
@@ -93,7 +93,7 @@ export function ProductCard({ product }: ProductCardProps) {
             disabled={isAdding || isAdded}
             className={`relative flex items-center justify-center h-10 w-10 sm:h-12 sm:w-auto sm:px-4 rounded-xl font-bold transition-all ${
               isAdded
-                ? "bg-[#8DEE5F]/20 text-[#8DEE5F] border border-[#8DEE5F]/50"
+                ? "bg-[#60A5FA]/20 text-[#60A5FA] border border-[#60A5FA]/50"
                 : "bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20"
             }`}
           >

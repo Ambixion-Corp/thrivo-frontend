@@ -36,8 +36,8 @@ export function ProfileForm() {
       <div className="space-y-6">
         {/* Avatar Section */}
         <div className="flex items-center gap-6">
-          <div className="h-24 w-24 rounded-full bg-gradient-to-tr from-[#00C6D8] to-[#8DEE5F] p-[2px]">
-            <div className="h-full w-full bg-card rounded-full flex items-center justify-center text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[#00C6D8] to-[#8DEE5F]">
+          <div className="h-24 w-24 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[2px]">
+            <div className="h-full w-full bg-card rounded-full flex items-center justify-center text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[#38BDF8] to-[#2563EB]">
               J
             </div>
           </div>
@@ -66,7 +66,7 @@ export function ProfileForm() {
             <input
               type="text"
               defaultValue="Juztriyaa"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
           <div className="space-y-2">
@@ -76,7 +76,7 @@ export function ProfileForm() {
             <input
               type="text"
               defaultValue="San Francisco, CA"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
         </div>
@@ -87,8 +87,8 @@ export function ProfileForm() {
           </label>
           <input
             type="text"
-            defaultValue="Building the next generation of AI tools at Thrivo."
-            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+            defaultValue="Building the next generation of AI tools at Unify."
+            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
           />
         </div>
 
@@ -99,7 +99,7 @@ export function ProfileForm() {
           <textarea
             rows={4}
             defaultValue="I'm a passionate builder focused on accelerating startup ecosystems. Previously founded two successful SaaS platforms and actively angel investing in hard tech."
-            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all resize-none"
+            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all resize-none"
           />
         </div>
 
@@ -111,8 +111,8 @@ export function ProfileForm() {
             </label>
             <input
               type="text"
-              defaultValue="Thrivo"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              defaultValue="Unify"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
           <div className="space-y-2">
@@ -121,8 +121,8 @@ export function ProfileForm() {
             </label>
             <input
               type="url"
-              defaultValue="https://thrivo.app"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              defaultValue="https://unify.app"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
           <div className="space-y-2">
@@ -147,7 +147,7 @@ export function ProfileForm() {
             <input
               type="url"
               defaultValue="https://twitter.com/juztriyaa"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
           <div className="space-y-2">
@@ -174,7 +174,7 @@ export function ProfileForm() {
             <input
               type="url"
               defaultValue="https://linkedin.com/in/juztriyaa"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
         </div>
@@ -182,14 +182,14 @@ export function ProfileForm() {
 
       <div className="flex items-center justify-end gap-4 pt-4 border-t border-border/50">
         {isSaved && (
-          <span className="flex items-center gap-2 text-sm text-[#8DEE5F] animate-in fade-in slide-in-from-right-4">
+          <span className="flex items-center gap-2 text-sm text-[#60A5FA] animate-in fade-in slide-in-from-right-4">
             <CheckCircle2 className="w-4 h-4" /> Profile updated successfully
           </span>
         )}
         <button
           type="submit"
           disabled={isSaving}
-          className="rounded-xl bg-[#00C6D8] text-black px-6 py-2.5 text-sm font-bold hover:bg-[#8DEE5F] transition-colors shadow-lg shadow-[#00C6D8]/20 disabled:opacity-70 flex items-center gap-2"
+          className="rounded-xl bg-[#38BDF8] text-black px-6 py-2.5 text-sm font-bold hover:bg-[#60A5FA] transition-colors shadow-lg shadow-[#38BDF8]/20 disabled:opacity-70 flex items-center gap-2"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           {isSaving ? "Saving..." : "Save Changes"}

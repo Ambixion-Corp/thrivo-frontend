@@ -7,7 +7,7 @@ const MOCK_FOUNDERS: Record<string, Founder> = {
     name: "Dev Tribhuwan",
     username: "@dev",
     headline: "Building the Operating System for Entrepreneurship",
-    bio: "Serial entrepreneur passionate about removing friction from the startup journey. Previously built and scaled two B2B SaaS platforms. Now focused on unifying founders, creators, and investors through Thrivo.",
+    bio: "Serial entrepreneur passionate about removing friction from the startup journey. Previously built and scaled two B2B SaaS platforms. Now focused on unifying founders, creators, and investors through Unify.",
     location: "San Francisco, CA",
     socials: {
       twitter: "https://twitter.com/devtribhuwan",
@@ -21,8 +21,8 @@ const MOCK_FOUNDERS: Record<string, Founder> = {
     startups: [
       {
         id: "s1",
-        name: "Thrivo",
-        username: "@thrivo",
+        name: "Unify",
+        username: "@unify",
         description:
           "The unified platform connecting founders, creators, investors, and consumers.",
         role: "Founder & CEO",

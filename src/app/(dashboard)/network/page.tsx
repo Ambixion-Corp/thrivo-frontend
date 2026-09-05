@@ -47,7 +47,7 @@ export default function NetworkPage() {
             <input
               type="text"
               placeholder="Search connections..."
-              className="w-full bg-black border border-zinc-800 rounded-full pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-[#00C6D8] transition-colors"
+              className="w-full bg-black border border-zinc-800 rounded-full pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-[#38BDF8] transition-colors"
             />
           </div>
           <div className="text-sm font-bold text-zinc-400 hidden sm:block">

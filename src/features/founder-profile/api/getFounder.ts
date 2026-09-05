@@ -40,7 +40,7 @@ const MOCK_FOUNDERS: Record<string, FounderData> = {
     startups: [
       {
         id: "startup_1",
-        name: "Thrivo",
+        name: "Unify",
         username: "@thrivo_os",
         oneLiner: "The Operating System for Entrepreneurship.",
         description:
@@ -93,4 +93,14 @@ export const getFounderProfile = async (id: string): Promise<FounderData> => {
     throw new Error("Founder not found");
   }
   return founder;
+};
+
+export const toggleFollowFounder = async (
+  founderId: string,
+): Promise<{ isFollowing: boolean; followersCount: number }> => {
+  // Simulate network delay
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  const founder = MOCK_FOUNDERS[founderId];
+  const newCount = founder ? founder.followersCount + 1 : 100;
+  return { isFollowing: true, followersCount: newCount };
 };

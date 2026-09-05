@@ -60,7 +60,7 @@ export function InvestorForm() {
     <form onSubmit={handleSave} className="space-y-8">
       <div className="space-y-4">
         <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-          <Target className="w-5 h-5 text-[#00C6D8]" />
+          <Target className="w-5 h-5 text-[#38BDF8]" />
           Investment Focus
         </h3>
         <p className="text-sm text-muted-foreground">
@@ -76,7 +76,7 @@ export function InvestorForm() {
           <textarea
             rows={3}
             defaultValue="We back bold founders building B2B SaaS and AI infrastructure. We prefer to lead seed rounds and take a board seat."
-            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all resize-none"
+            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all resize-none"
           />
         </div>
 
@@ -89,7 +89,7 @@ export function InvestorForm() {
             <input
               type="text"
               defaultValue="$50M"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
           <div className="space-y-2">
@@ -100,7 +100,7 @@ export function InvestorForm() {
             <input
               type="text"
               defaultValue="$250k - $1M"
-              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#00C6D8]/50 transition-all"
+              className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
             />
           </div>
         </div>
@@ -119,7 +119,7 @@ export function InvestorForm() {
                 onClick={() => toggleStage(stage)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border ${
                   stages.includes(stage)
-                    ? "bg-[#8DEE5F]/20 border-[#8DEE5F]/50 text-[#8DEE5F]"
+                    ? "bg-[#60A5FA]/20 border-[#60A5FA]/50 text-[#60A5FA]"
                     : "bg-transparent border-border text-muted-foreground hover:bg-muted"
                 }`}
               >
@@ -141,7 +141,7 @@ export function InvestorForm() {
                 onClick={() => toggleSector(sector)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border ${
                   sectors.includes(sector)
-                    ? "bg-[#00C6D8]/20 border-[#00C6D8]/50 text-[#00C6D8]"
+                    ? "bg-[#38BDF8]/20 border-[#38BDF8]/50 text-[#38BDF8]"
                     : "bg-transparent border-border text-muted-foreground hover:bg-muted"
                 }`}
               >
@@ -154,14 +154,14 @@ export function InvestorForm() {
 
       <div className="flex items-center justify-end gap-4 pt-4 border-t border-border/50">
         {isSaved && (
-          <span className="flex items-center gap-2 text-sm text-[#8DEE5F] animate-in fade-in slide-in-from-right-4">
+          <span className="flex items-center gap-2 text-sm text-[#60A5FA] animate-in fade-in slide-in-from-right-4">
             <CheckCircle2 className="w-4 h-4" /> Preferences saved
           </span>
         )}
         <button
           type="submit"
           disabled={isSaving}
-          className="rounded-xl bg-[#00C6D8] text-black px-6 py-2.5 text-sm font-bold hover:bg-[#8DEE5F] transition-colors shadow-lg shadow-[#00C6D8]/20 disabled:opacity-70 flex items-center gap-2"
+          className="rounded-xl bg-[#38BDF8] text-black px-6 py-2.5 text-sm font-bold hover:bg-[#60A5FA] transition-colors shadow-lg shadow-[#38BDF8]/20 disabled:opacity-70 flex items-center gap-2"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           {isSaving ? "Saving..." : "Save Deal Flow Preferences"}

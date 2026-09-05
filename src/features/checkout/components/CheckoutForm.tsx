@@ -104,7 +104,7 @@ export function CheckoutForm() {
                 type="text"
                 placeholder="Name on card"
                 defaultValue="Jane Doe"
-                className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-3.5 text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-3.5 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                 required
               />
             </div>
@@ -116,7 +116,7 @@ export function CheckoutForm() {
               <textarea
                 rows={2}
                 defaultValue="123 Startup Blvd, Suite 400&#10;San Francisco, CA 94105"
-                className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-3.5 text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 resize-none"
+                className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-3.5 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none"
                 required
               />
             </div>
@@ -139,7 +139,7 @@ export function CheckoutForm() {
         <button
           type="submit"
           disabled={isProcessing}
-          className="w-full mt-6 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-extrabold text-lg shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] transition-all flex items-center justify-center gap-2 disabled:opacity-70"
+          className="w-full mt-6 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 text-white font-extrabold text-lg shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] transition-all flex items-center justify-center gap-2 disabled:opacity-70"
         >
           {isProcessing ? (
             <Loader2 className="w-5 h-5 animate-spin" />

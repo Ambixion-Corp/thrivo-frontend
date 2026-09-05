@@ -19,12 +19,12 @@ export function InvestmentThesisDisplay({ thesis }: InvestmentThesisProps) {
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-        <Target className="w-6 h-6 text-[#00C6D8]" />
+        <Target className="w-6 h-6 text-[#38BDF8]" />
         Investment Thesis
       </h2>
 
       <div className="glass-panel p-8 rounded-3xl space-y-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#8DEE5F]/5 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#60A5FA]/5 rounded-full blur-[80px] pointer-events-none" />
 
         <p className="text-lg text-zinc-300 leading-relaxed font-medium relative z-10">
           {thesis.description}
@@ -57,7 +57,7 @@ export function InvestmentThesisDisplay({ thesis }: InvestmentThesisProps) {
               {thesis.preferredStages.map((stage) => (
                 <span
                   key={stage}
-                  className="px-3 py-1 bg-[#00C6D8]/10 border border-[#00C6D8]/20 rounded-lg text-sm text-[#00C6D8] font-medium"
+                  className="px-3 py-1 bg-[#38BDF8]/10 border border-[#38BDF8]/20 rounded-lg text-sm text-[#38BDF8] font-medium"
                 >
                   {stage}
                 </span>
@@ -70,8 +70,8 @@ export function InvestmentThesisDisplay({ thesis }: InvestmentThesisProps) {
             <h3 className="text-sm font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-2">
               <Banknote className="w-4 h-4" /> Check Size
             </h3>
-            <div className="px-4 py-3 bg-[#8DEE5F]/10 border border-[#8DEE5F]/20 rounded-xl">
-              <span className="text-[#8DEE5F] font-bold text-lg">
+            <div className="px-4 py-3 bg-[#60A5FA]/10 border border-[#60A5FA]/20 rounded-xl">
+              <span className="text-[#60A5FA] font-bold text-lg">
                 {formatCurrency(thesis.checkSize.min)} -{" "}
                 {formatCurrency(thesis.checkSize.max)}
               </span>

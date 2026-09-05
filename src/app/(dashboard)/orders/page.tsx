@@ -46,12 +46,12 @@ function OrdersContent() {
         )}
 
         <div className="flex items-center gap-3 mb-8">
-          <div className="p-3 rounded-2xl bg-purple-500/20 border border-purple-500/30">
-            <Package className="w-8 h-8 text-purple-400" />
+          <div className="p-3 rounded-2xl bg-blue-500/20 border border-blue-500/30">
+            <Package className="w-8 h-8 text-blue-400" />
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
             My{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-sky-500">
               Orders
             </span>
           </h1>
@@ -85,7 +85,7 @@ function OrdersContent() {
                   </h3>
                   <Link
                     href={`/startups/2`}
-                    className="text-sm text-purple-400 hover:text-purple-300 transition-colors font-medium"
+                    className="text-sm text-blue-400 hover:text-blue-300 transition-colors font-medium"
                   >
                     By {order.startup}
                   </Link>
@@ -100,7 +100,7 @@ function OrdersContent() {
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
                       order.status === "Processing"
-                        ? "bg-purple-500/20 text-purple-400 border-purple-500/30"
+                        ? "bg-blue-500/20 text-blue-400 border-blue-500/30"
                         : "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
                     }`}
                   >

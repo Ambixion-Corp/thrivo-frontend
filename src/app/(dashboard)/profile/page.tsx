@@ -33,7 +33,7 @@ export default function ProfilePage() {
                   <input
                     type="text"
                     defaultValue="John"
-                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#00C6D8] transition-colors"
+                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#38BDF8] transition-colors"
                   />
                 </div>
                 <div>
@@ -43,7 +43,7 @@ export default function ProfilePage() {
                   <input
                     type="text"
                     defaultValue="Doe"
-                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#00C6D8] transition-colors"
+                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#38BDF8] transition-colors"
                   />
                 </div>
               </div>
@@ -54,7 +54,7 @@ export default function ProfilePage() {
                 <input
                   type="email"
                   defaultValue="john.doe@example.com"
-                  className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#00C6D8] transition-colors"
+                  className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#38BDF8] transition-colors"
                 />
               </div>
               <div>
@@ -64,7 +64,7 @@ export default function ProfilePage() {
                 <textarea
                   rows={4}
                   defaultValue="Building the next generation of SaaS tools."
-                  className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#00C6D8] transition-colors resize-none"
+                  className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#38BDF8] transition-colors resize-none"
                 ></textarea>
               </div>
               <button className="px-6 py-2.5 bg-white text-black font-bold text-sm rounded-xl hover:bg-zinc-200 transition-colors">
@@ -111,7 +111,7 @@ export default function ProfilePage() {
               >
                 <CreditCard className="w-5 h-5 text-zinc-400" />
                 <span className="text-sm font-medium text-white">
-                  Billing & Thrivo Pro
+                  Billing & Unify Pro
                 </span>
               </Link>
             </div>

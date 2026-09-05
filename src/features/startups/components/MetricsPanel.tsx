@@ -68,7 +68,7 @@ export function MetricsPanel({ startup }: MetricsPanelProps) {
             <div className="col-span-2 pt-6 border-t border-border mt-2">
               <a
                 href={`/startups/${startup.id}/dataroom`}
-                className="w-full rounded-xl bg-foreground text-background py-4 flex items-center justify-center font-bold gap-2 hover:bg-[#00C6D8] hover:text-black transition-all hover:scale-[1.02]"
+                className="w-full rounded-xl bg-foreground text-background py-4 flex items-center justify-center font-bold gap-2 hover:bg-[#38BDF8] hover:text-black transition-all hover:scale-[1.02]"
               >
                 Enter Secure Data Room <Lock className="w-4 h-4 ml-2" />
               </a>
@@ -85,7 +85,7 @@ export function MetricsPanel({ startup }: MetricsPanelProps) {
               )}
 
               <div
-                className={`mx-auto h-12 w-12 rounded-full flex items-center justify-center mb-4 ${accessState === "upgrade_required" ? "bg-yellow-500/20 text-yellow-500" : "bg-muted text-[#00C6D8]"}`}
+                className={`mx-auto h-12 w-12 rounded-full flex items-center justify-center mb-4 ${accessState === "upgrade_required" ? "bg-yellow-500/20 text-yellow-500" : "bg-muted text-[#38BDF8]"}`}
               >
                 <Lock className="h-5 w-5" />
               </div>
@@ -101,7 +101,7 @@ export function MetricsPanel({ startup }: MetricsPanelProps) {
                   </p>
                   <button
                     onClick={handleRequestAccess}
-                    className="w-full rounded-xl bg-foreground text-background py-3 text-sm font-semibold hover:bg-[#00C6D8] hover:text-black transition-colors"
+                    className="w-full rounded-xl bg-foreground text-background py-3 text-sm font-semibold hover:bg-[#38BDF8] hover:text-black transition-colors"
                   >
                     Request Access
                   </button>
@@ -129,7 +129,7 @@ export function MetricsPanel({ startup }: MetricsPanelProps) {
               {accessState === "upgrade_required" && (
                 <>
                   <h3 className="text-lg font-bold text-yellow-500 mb-2">
-                    Thrivo Pro Required
+                    Unify Pro Required
                   </h3>
                   <p className="text-sm text-muted-foreground mb-6">
                     You have used all your free Data Room requests for this

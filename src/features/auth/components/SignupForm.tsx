@@ -70,14 +70,14 @@ export function SignupForm() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full">
       {step === 1 && (
-        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <button className="w-full flex items-center justify-center gap-3 bg-white text-black py-3 px-4 rounded-xl font-bold hover:bg-zinc-200 transition-colors shadow-sm">
+        <div className="space-y-3 sm:space-y-4 animate-in fade-in slide-in-from-bottom-3 duration-300">
+          <button className="w-full flex items-center justify-center gap-2.5 bg-white text-black py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 transition-colors shadow-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 48 48"
-              className="w-5 h-5"
+              className="w-4 h-4 sm:w-5 sm:h-5"
             >
               <path
                 fill="#FFC107"
@@ -99,23 +99,23 @@ export function SignupForm() {
             Sign up with Google
           </button>
 
-          <div className="relative">
+          <div className="relative my-2 sm:my-3">
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t border-white/10" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase font-bold tracking-widest">
-              <span className="bg-[#0A0A0A] px-3 text-zinc-500">
+            <div className="relative flex justify-center text-[10px] sm:text-xs uppercase font-bold tracking-widest">
+              <span className="bg-[#0A0A0A] px-2.5 text-zinc-500">
                 Or create an account
               </span>
             </div>
           </div>
 
-          <form className="space-y-4" onSubmit={handleNextStep}>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
+          <form className="space-y-2.5 sm:space-y-3" onSubmit={handleNextStep}>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="space-y-1">
                 <label
                   htmlFor="firstName"
-                  className="text-xs font-bold text-zinc-400 uppercase tracking-wider"
+                  className="text-[10px] sm:text-[11px] font-bold text-zinc-400 uppercase tracking-wider"
                 >
                   First Name
                 </label>
@@ -125,14 +125,14 @@ export function SignupForm() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="Satoshi"
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
                   required
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <label
                   htmlFor="lastName"
-                  className="text-xs font-bold text-zinc-400 uppercase tracking-wider"
+                  className="text-[10px] sm:text-[11px] font-bold text-zinc-400 uppercase tracking-wider"
                 >
                   Last Name
                 </label>
@@ -142,16 +142,16 @@ export function SignupForm() {
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="Nakamoto"
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
                   required
                 />
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1">
               <label
                 htmlFor="email"
-                className="text-xs font-bold text-zinc-400 uppercase tracking-wider"
+                className="text-[10px] sm:text-[11px] font-bold text-zinc-400 uppercase tracking-wider"
               >
                 Email
               </label>
@@ -161,15 +161,15 @@ export function SignupForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="founder@startup.com"
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
                 required
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1">
               <label
                 htmlFor="password"
-                className="text-xs font-bold text-zinc-400 uppercase tracking-wider"
+                className="text-[10px] sm:text-[11px] font-bold text-zinc-400 uppercase tracking-wider"
               >
                 Password
               </label>
@@ -179,14 +179,14 @@ export function SignupForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
                 required
               />
             </div>
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black py-3.5 text-sm font-extrabold hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300 mt-6 flex items-center justify-center gap-2 group"
+              className="w-full rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black py-2.5 sm:py-3 text-xs sm:text-sm font-extrabold hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300 mt-3 sm:mt-4 flex items-center justify-center gap-2 group"
             >
               Continue
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -198,25 +198,25 @@ export function SignupForm() {
       {step === 2 && (
         <form
           onSubmit={handleSignup}
-          className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-500"
+          className="space-y-4 sm:space-y-5 animate-in fade-in slide-in-from-right-4 duration-300"
         >
-          <div className="text-center mb-6">
-            <h3 className="text-xl font-bold text-white mb-2">
+          <div className="text-center mb-3 sm:mb-4">
+            <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
               How will you use Unify?
             </h3>
-            <p className="text-sm text-zinc-400 font-medium">
+            <p className="text-xs sm:text-sm text-zinc-400 font-medium">
               Select your primary role. You can always change this later.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-2.5">
             {roles.map((role) => (
               <label
                 key={role.id}
-                className={`relative flex flex-col items-center justify-center p-6 rounded-2xl border cursor-pointer transition-all duration-300 group overflow-hidden ${
+                className={`relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl border cursor-pointer transition-all duration-200 group overflow-hidden ${
                   selectedRole === role.id
-                    ? "border-[#38BDF8] bg-[#38BDF8]/10 shadow-[0_0_20px_rgba(56,189,248,0.15)]"
-                    : "border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10"
+                    ? "border-[#38BDF8] bg-[#38BDF8]/10 shadow-[0_0_15px_rgba(56,189,248,0.15)]"
+                    : "border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/10"
                 }`}
               >
                 <input
@@ -229,7 +229,7 @@ export function SignupForm() {
                 />
 
                 <div
-                  className={`mb-3 p-3 rounded-xl transition-colors duration-300 ${
+                  className={`mb-2 p-2 rounded-lg transition-colors duration-200 ${
                     selectedRole === role.id
                       ? "bg-[#38BDF8]/20 text-[#38BDF8]"
                       : "bg-white/10 text-zinc-300 group-hover:text-white"
@@ -239,7 +239,7 @@ export function SignupForm() {
                 </div>
 
                 <span
-                  className={`font-bold text-base mb-1 ${
+                  className={`font-bold text-xs sm:text-sm mb-0.5 ${
                     selectedRole === role.id
                       ? "text-white"
                       : "text-zinc-300 group-hover:text-white"
@@ -249,7 +249,7 @@ export function SignupForm() {
                 </span>
 
                 <span
-                  className={`text-[11px] font-medium text-center ${
+                  className={`text-[10px] font-medium text-center line-clamp-1 ${
                     selectedRole === role.id
                       ? "text-[#38BDF8]"
                       : "text-zinc-500"
@@ -266,18 +266,18 @@ export function SignupForm() {
             ))}
           </div>
 
-          <div className="flex gap-3 mt-8">
+          <div className="flex gap-2.5 mt-4 sm:mt-5">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="px-6 py-3.5 rounded-xl border border-white/10 bg-white/5 text-white font-bold hover:bg-white/10 transition-colors"
+              className="px-4 sm:px-5 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white text-xs sm:text-sm font-bold hover:bg-white/10 transition-colors"
             >
               Back
             </button>
             <button
               type="submit"
               disabled={!selectedRole}
-              className="flex-1 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black py-3.5 text-sm font-extrabold hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none"
+              className="flex-1 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black py-2.5 text-xs sm:text-sm font-extrabold hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none"
             >
               Complete Signup
             </button>

@@ -36,10 +36,9 @@ export function FeedCard({ item, role = "founder" }: FeedCardProps) {
   return (
     <>
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
         className="w-full max-w-[420px] mx-auto bg-black sm:bg-[#0A0A0A]/80 sm:backdrop-blur-2xl sm:border sm:border-white/10 sm:hover:border-white/20 sm:rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.6)] flex flex-col mb-6 transition-colors duration-500"
       >
         {/* 1. Header Area */}

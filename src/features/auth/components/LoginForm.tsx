@@ -35,15 +35,15 @@ export function LoginForm() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full space-y-3 sm:space-y-4">
       <button
         onClick={handleGoogleLogin}
-        className="w-full flex items-center justify-center gap-3 bg-white text-black py-3 px-4 rounded-xl font-semibold hover:bg-zinc-200 transition-colors shadow-sm"
+        className="w-full flex items-center justify-center gap-2.5 bg-white text-black py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold hover:bg-zinc-200 transition-colors shadow-sm"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 48 48"
-          className="w-5 h-5"
+          className="w-4 h-4 sm:w-5 sm:h-5"
         >
           <path
             fill="#FFC107"
@@ -65,22 +65,22 @@ export function LoginForm() {
         Continue with Google
       </button>
 
-      <div className="relative">
+      <div className="relative my-2 sm:my-3">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-border" />
+          <span className="w-full border-t border-white/10" />
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-2 text-muted-foreground">
+        <div className="relative flex justify-center text-[10px] sm:text-xs uppercase font-bold tracking-widest">
+          <span className="bg-[#0A0A0A] px-2.5 text-zinc-500">
             Or continue with email
           </span>
         </div>
       </div>
 
-      <form className="space-y-4" onSubmit={handleLogin}>
-        <div className="space-y-2">
+      <form className="space-y-2.5 sm:space-y-3" onSubmit={handleLogin}>
+        <div className="space-y-1">
           <label
             htmlFor="email"
-            className="text-sm font-medium text-foreground"
+            className="text-[10px] sm:text-[11px] font-bold text-zinc-400 uppercase tracking-wider"
           >
             Email
           </label>
@@ -90,22 +90,22 @@ export function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="founder@startup.com"
-            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
             required
           />
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1">
           <div className="flex items-center justify-between">
             <label
               htmlFor="password"
-              className="text-sm font-medium text-foreground"
+              className="text-[10px] sm:text-[11px] font-bold text-zinc-400 uppercase tracking-wider"
             >
               Password
             </label>
             <a
               href="#"
-              className="text-xs text-muted-foreground hover:text-[#38BDF8] transition-colors"
+              className="text-[11px] text-zinc-400 hover:text-[#38BDF8] transition-colors"
             >
               Forgot password?
             </a>
@@ -116,14 +116,14 @@ export function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 transition-all"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/50 focus:border-[#38BDF8]/50 transition-all placeholder:text-zinc-600"
             required
           />
         </div>
 
         <button
           type="submit"
-          className="w-full rounded-xl bg-foreground text-background py-3 text-sm font-semibold hover:bg-[#38BDF8] hover:text-black transition-colors shadow-lg mt-2"
+          className="w-full rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black py-2.5 sm:py-3 text-xs sm:text-sm font-extrabold hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300 mt-3 sm:mt-4 shadow-lg flex items-center justify-center"
         >
           Sign In
         </button>

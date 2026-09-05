@@ -19,20 +19,22 @@ export function AuthCard({
   footerLinkHref,
 }: AuthCardProps) {
   return (
-    <div className="w-full max-w-md mx-auto p-6 sm:p-8 rounded-[2.5rem] bg-card/60 backdrop-blur-xl border border-border shadow-2xl relative overflow-hidden">
+    <div className="w-full max-w-[420px] mx-auto p-5 sm:p-7 rounded-3xl bg-card/60 backdrop-blur-xl border border-border shadow-2xl relative overflow-hidden">
       {/* Decorative subtle glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-32 bg-[#38BDF8]/10 blur-[80px] rounded-full -z-10" />
 
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">
+      <div className="text-center mb-4 sm:mb-5">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground mb-1">
           {title}
         </h1>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="text-xs sm:text-sm text-muted-foreground">
+          {description}
+        </p>
       </div>
 
       {children}
 
-      <div className="mt-8 text-center text-sm text-muted-foreground">
+      <div className="mt-4 sm:mt-5 text-center text-xs sm:text-sm text-muted-foreground">
         {footerText}{" "}
         <Link
           href={footerLinkHref}

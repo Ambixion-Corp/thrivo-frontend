@@ -74,14 +74,14 @@ export function DealFlow() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 overflow-x-auto pb-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-6">
         {columns.map((col) => {
           const colDeals = deals.filter((d) => d.status === col.status);
 
           return (
             <div
               key={col.status}
-              className="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-5 flex flex-col min-h-[500px] min-w-[300px]"
+              className="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-5 flex flex-col min-h-[480px] hover:border-zinc-700 transition-colors"
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-white">{col.title}</h3>

@@ -2,41 +2,87 @@ import { FeedResponse } from "../types";
 
 import { UserRole } from "../types";
 
+const STARTUP_PRESETS = [
+  {
+    startupName: "Synthetix AI",
+    startupUsername: "@synthetix",
+    founderName: "Alex Rivera",
+    founderUsername: "@alex_rivera",
+    oneLiner: "Autonomous AI agents that execute complex enterprise workflows.",
+    tags: ["AI", "SaaS", "Automation"],
+    raised: "$1.8M",
+    users: "38k",
+  },
+  {
+    startupName: "Veloce Robotics",
+    startupUsername: "@veloce_bot",
+    founderName: "Elena Rostova",
+    founderUsername: "@elena_builds",
+    oneLiner:
+      "Next-gen humanoid robots for high-throughput fulfillment centers.",
+    tags: ["Robotics", "Hardware", "B2B"],
+    raised: "$3.5M",
+    users: "12k",
+  },
+  {
+    startupName: "Aether Cloud",
+    startupUsername: "@aether_compute",
+    founderName: "Marcus Vance",
+    founderUsername: "@marcus_v",
+    oneLiner:
+      "Decentralized GPU orchestration network with 99.99% fault tolerance.",
+    tags: ["Fintech", "Compute", "Cloud"],
+    raised: "$2.2M",
+    users: "54k",
+  },
+  {
+    startupName: "Hyperion Vault",
+    startupUsername: "@hyperion_sec",
+    founderName: "Sarah Chen",
+    founderUsername: "@sarah_chen",
+    oneLiner:
+      "Zero-trust cryptography and sovereign data rooms for venture rounds.",
+    tags: ["Security", "Enterprise", "B2B"],
+    raised: "$4.0M",
+    users: "89k",
+  },
+];
+
 // Mock data generator for infinite scroll
 const generateMockFeedItems = (page: number, limit: number, role: UserRole) => {
   return Array.from({ length: limit }).map((_, i) => {
     const globalIndex = page * limit + i;
+    const preset = STARTUP_PRESETS[globalIndex % STARTUP_PRESETS.length];
 
     let bountyAmount, affiliateCommission, price, ticketSize;
-    let description =
-      "We are building the next generation of tools for the creators of tomorrow. Our platform uses advanced AI to synthesize workflows and optimize output, saving teams hundreds of hours per week.";
+    let description = preset.oneLiner;
 
     if (role === "creator") {
-      bountyAmount = `$${(Math.random() * 500 + 100).toFixed(0)}`;
-      affiliateCommission = `${(Math.random() * 15 + 5).toFixed(0)}%`;
-      description = `Looking for top-tier creators to promote our new launch. We offer a ${affiliateCommission} commission and a ${bountyAmount} flat bounty per verified signup.`;
+      bountyAmount = `$${250 + (globalIndex % 4) * 100}`;
+      affiliateCommission = `${10 + (globalIndex % 3) * 5}%`;
+      description = `Seeking high-converting creators to review ${preset.startupName}. We offer ${affiliateCommission} rev-share plus a ${bountyAmount} flat bounty for verified signups.`;
     } else if (role === "consumer") {
-      price = `$${(Math.random() * 99 + 9).toFixed(0)}`;
-      description = `Early access to our flagship hardware product. Get it now for just ${price}.`;
+      price = `$${29 + (globalIndex % 4) * 20}`;
+      description = `Exclusive early bird access to ${preset.startupName}. Back our milestone deployment today for ${price}.`;
     } else if (role === "investor") {
-      ticketSize = `$${(Math.random() * 500 + 100).toFixed(0)}k minimum check`;
-      description = `Raising our Seed round to accelerate GTM. Already hit $10k MRR organically. Looking for strategic angels.`;
+      ticketSize = `$${50 + (globalIndex % 4) * 25}k check`;
+      description = `Raising our Seed round. ARR grew 140% MoM with $48k MRR. Looking for value-add syndicate leads.`;
     }
 
     return {
       id: `feed_${globalIndex}`,
-      startupName: `Venture ${globalIndex + 1}`,
-      startupUsername: `@venture${globalIndex + 1}`,
-      founderName: `Founder ${(globalIndex % 5) + 1}`,
-      founderUsername: `@founder${(globalIndex % 5) + 1}`,
-      founderId: `${(globalIndex % 2) + 1}`, // Linking back to our mocked founders 1 or 2
-      oneLiner: `Revolutionizing the way we think about industry ${globalIndex % 10}.`,
+      startupName: preset.startupName,
+      startupUsername: preset.startupUsername,
+      founderName: preset.founderName,
+      founderUsername: preset.founderUsername,
+      founderId: `${(globalIndex % 2) + 1}`,
+      oneLiner: preset.oneLiner,
       description,
       metrics: {
-        raised: `$${(Math.random() * 5 + 0.5).toFixed(1)}M`,
-        users: `${Math.floor(Math.random() * 50 + 1)}k+`,
+        raised: preset.raised,
+        users: `${preset.users}+`,
       },
-      tags: ["AI", "SaaS", "B2B"],
+      tags: preset.tags,
       bountyAmount,
       affiliateCommission,
       price,

@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import { UserRole } from "@/features/feed/types";
 
 interface User {
@@ -17,11 +18,24 @@ interface AuthState {
   setRole: (role: UserRole) => void;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-  user: null, // Start null to force login as requested
-  isAuthenticated: false,
-  login: (user) => set({ user, isAuthenticated: true }),
-  logout: () => set({ user: null, isAuthenticated: false }),
-  setRole: (role) =>
-    set((state) => ({ user: state.user ? { ...state.user, role } : null })),
-}));
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      user: {
+        id: "mock_user_1",
+        name: "Alex Rivera",
+        email: "alex@synthetix.ai",
+        role: "founder",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
+      },
+      isAuthenticated: true,
+      login: (user) => set({ user, isAuthenticated: true }),
+      logout: () => set({ user: null, isAuthenticated: false }),
+      setRole: (role) =>
+        set((state) => ({ user: state.user ? { ...state.user, role } : null })),
+    }),
+    {
+      name: "unify-auth-storage",
+    },
+  ),
+);

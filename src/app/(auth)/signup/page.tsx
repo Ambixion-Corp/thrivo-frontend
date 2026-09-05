@@ -9,10 +9,8 @@ export default function SignupPage() {
         href="/"
         className="flex items-center gap-2 mb-4 group hover:scale-105 transition-transform"
       >
-        <div className="h-8 w-8 rounded-lg bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[1.5px] shadow-lg shadow-[#38BDF8]/20">
-          <div className="h-full w-full bg-black rounded-lg flex items-center justify-center font-bold text-white">
-            T
-          </div>
+        <div className="h-8 w-8 rounded-lg bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] flex items-center justify-center font-black text-black text-base shadow-lg shadow-[#38BDF8]/20">
+          U
         </div>
         <span className="text-xl font-bold tracking-tight text-white">
           Unify

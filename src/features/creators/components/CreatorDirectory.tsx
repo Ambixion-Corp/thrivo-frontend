@@ -66,6 +66,7 @@ export function CreatorDirectory() {
                     alt={creator.name}
                     width={56}
                     height={56}
+                    unoptimized
                     className="object-cover"
                   />
                 </div>

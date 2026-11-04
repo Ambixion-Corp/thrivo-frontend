@@ -14,16 +14,26 @@ import {
   User,
   LogOut,
   Zap,
+  ShoppingBag,
+  Package,
+  BarChart3,
 } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
+import {
+  useNotificationStore,
+  selectUnreadCount,
+} from "@/store/notificationStore";
 
 const navigation = [
   { name: "Home", href: "/feed", icon: Home },
   { name: "Startups", href: "/startups", icon: Briefcase },
   { name: "Investors", href: "/investors", icon: CircleDollarSign },
   { name: "Creators", href: "/creators", icon: Sparkles },
+  { name: "Marketplace", href: "/products", icon: ShoppingBag },
+  { name: "Orders", href: "/orders", icon: Package },
+  { name: "Analytics", href: "/analytics", icon: BarChart3 },
   { name: "Messages", href: "/messages", icon: MessageSquare, badge: 3 },
-  { name: "Notifications", href: "/notifications", icon: Bell, badge: 1 },
+  { name: "Notifications", href: "/notifications", icon: Bell },
   { name: "Create", href: "/add", icon: PlusSquare },
   { name: "Profile", href: "/profile", icon: User },
 ];
@@ -31,6 +41,8 @@ const navigation = [
 export function Sidebar() {
   const pathname = usePathname();
   const { user, isAuthenticated, logout } = useAuthStore();
+  const { notifications } = useNotificationStore();
+  const unreadCount = selectUnreadCount({ notifications });
 
   return (
     <div className="hidden lg:flex lg:w-64 lg:flex-col lg:sticky lg:top-0 lg:h-screen shrink-0 lg:border-r lg:border-border lg:bg-background/80 lg:backdrop-blur-md">
@@ -59,6 +71,15 @@ export function Sidebar() {
               pathname === item.href ||
               (item.href !== "/feed" && pathname?.startsWith(item.href));
 
+            const badgeValue =
+              item.name === "Notifications"
+                ? unreadCount > 0
+                  ? unreadCount > 9
+                    ? "9+"
+                    : unreadCount
+                  : undefined
+                : item.badge;
+
             return (
               <Link
                 key={item.name}
@@ -81,7 +102,7 @@ export function Sidebar() {
                   />
                   <span>{item.name}</span>
                 </div>
-                {item.badge && (
+                {badgeValue && (
                   <span
                     className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold ${
                       isActive
@@ -89,7 +110,7 @@ export function Sidebar() {
                         : "bg-white/10 text-zinc-300"
                     }`}
                   >
-                    {item.badge}
+                    {badgeValue}
                   </span>
                 )}
               </Link>
@@ -123,7 +144,11 @@ export function Sidebar() {
       <div className="p-2.5 border-t border-border space-y-1.5 shrink-0">
         <Link
           href="/settings"
-          className="flex w-full items-center gap-x-3 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-all duration-200"
+          className={`flex w-full items-center gap-x-3 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200 ${
+            pathname?.startsWith("/settings")
+              ? "bg-[#38BDF8]/10 text-[#38BDF8] font-semibold border border-[#38BDF8]/20"
+              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+          }`}
         >
           <Settings className="h-4 w-4 shrink-0" aria-hidden="true" />
           Settings

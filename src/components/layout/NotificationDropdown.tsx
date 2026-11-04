@@ -1,52 +1,28 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Bell, Briefcase, DollarSign, Users, ArrowUpRight } from "lucide-react";
+import {
+  Bell,
+  CircleDollarSign,
+  ShieldCheck,
+  ShoppingBag,
+  MessageSquare,
+  Users,
+  ArrowUpRight,
+} from "lucide-react";
 import Link from "next/link";
-
-type Notification = {
-  id: string;
-  type: "network" | "creator" | "founder";
-  message: string;
-  time: string;
-  read: boolean;
-  link: string;
-};
-
-const mockNotifications: Notification[] = [
-  {
-    id: "notif_1",
-    type: "network",
-    message: "Sarah Jenkins accepted your introduction.",
-    time: "2m ago",
-    read: false,
-    link: "/network",
-  },
-  {
-    id: "notif_2",
-    type: "creator",
-    message: "Your affiliate link generated a new sale ($50 bounty).",
-    time: "1h ago",
-    read: false,
-    link: "/affiliates",
-  },
-  {
-    id: "notif_3",
-    type: "founder",
-    message: "A new investor viewed your pitch deck.",
-    time: "3h ago",
-    read: true,
-    link: "/startups",
-  },
-];
+import {
+  useNotificationStore,
+  selectUnreadCount,
+  NotificationCategory,
+} from "@/store/notificationStore";
 
 export function NotificationDropdown() {
   const [isOpen, setIsOpen] = useState(false);
-  const [notifications, setNotifications] =
-    useState<Notification[]>(mockNotifications);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
+  const { notifications, markAllAsRead, markAsRead } = useNotificationStore();
+  const unreadCount = selectUnreadCount({ notifications });
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -66,29 +42,33 @@ export function NotificationDropdown() {
     };
   }, [isOpen]);
 
-  const markAllAsRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-  };
-
-  const getIcon = (type: Notification["type"]) => {
-    switch (type) {
+  const getIcon = (category: NotificationCategory) => {
+    switch (category) {
+      case "deals":
+        return <CircleDollarSign className="w-4 h-4 text-[#38BDF8]" />;
+      case "security":
+        return <ShieldCheck className="w-4 h-4 text-emerald-400" />;
+      case "orders":
+        return <ShoppingBag className="w-4 h-4 text-amber-400" />;
+      case "messages":
+        return <MessageSquare className="w-4 h-4 text-purple-400" />;
       case "network":
         return <Users className="w-4 h-4 text-blue-400" />;
-      case "creator":
-        return <DollarSign className="w-4 h-4 text-[#60A5FA]" />;
-      case "founder":
-        return <Briefcase className="w-4 h-4 text-[#38BDF8]" />;
     }
   };
 
-  const getGradient = (type: Notification["type"]) => {
-    switch (type) {
+  const getGradient = (category: NotificationCategory) => {
+    switch (category) {
+      case "deals":
+        return "from-[#38BDF8]/20 to-blue-500/20 border-[#38BDF8]/30";
+      case "security":
+        return "from-emerald-500/20 to-emerald-400/20 border-emerald-500/30";
+      case "orders":
+        return "from-amber-500/20 to-orange-400/20 border-amber-500/30";
+      case "messages":
+        return "from-purple-500/20 to-pink-500/20 border-purple-500/30";
       case "network":
         return "from-blue-500/20 to-sky-500/20 border-blue-500/30";
-      case "creator":
-        return "from-[#60A5FA]/20 to-emerald-400/20 border-[#60A5FA]/30";
-      case "founder":
-        return "from-[#38BDF8]/20 to-blue-500/20 border-[#38BDF8]/30";
     }
   };
 
@@ -97,12 +77,7 @@ export function NotificationDropdown() {
       {/* Bell Button */}
       <button
         type="button"
-        onClick={() => {
-          setIsOpen(!isOpen);
-          if (!isOpen) {
-            setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-          }
-        }}
+        onClick={() => setIsOpen(!isOpen)}
         className="relative -m-2.5 p-2.5 text-muted-foreground hover:text-foreground transition-colors group"
       >
         <span className="sr-only">View notifications</span>
@@ -114,63 +89,78 @@ export function NotificationDropdown() {
         {/* Unread Badge */}
         {unreadCount > 0 && (
           <span className="absolute top-2 right-2.5 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#60A5FA] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#60A5FA]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#38BDF8]"></span>
           </span>
         )}
       </button>
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="absolute right-0 mt-4 w-80 sm:w-96 rounded-3xl bg-black/80 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="absolute right-0 mt-4 w-80 sm:w-96 rounded-3xl bg-black/90 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="p-4 border-b border-white/10 flex items-center justify-between">
-            <h3 className="font-bold text-white text-lg">Notifications</h3>
+            <div className="flex items-center gap-2">
+              <h3 className="font-bold text-white text-base">Notifications</h3>
+              {unreadCount > 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-[#38BDF8]/20 text-[#38BDF8] font-mono text-[10px] font-bold">
+                  {unreadCount} new
+                </span>
+              )}
+            </div>
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
                 className="text-xs font-semibold text-zinc-400 hover:text-white transition-colors"
               >
-                Mark all as read
+                Mark all read
               </button>
             )}
           </div>
 
-          <div className="max-h-[400px] overflow-y-auto">
+          <div className="max-h-[360px] overflow-y-auto">
             {notifications.length === 0 ? (
               <div className="p-8 text-center text-zinc-500 text-sm">
                 You have no new notifications.
               </div>
             ) : (
               <div className="divide-y divide-white/5">
-                {notifications.map((notif) => (
+                {notifications.slice(0, 5).map((notif) => (
                   <Link
                     key={notif.id}
                     href={notif.link}
-                    onClick={() => setIsOpen(false)}
-                    className={`block p-4 hover:bg-white/[0.03] transition-colors relative group ${notif.read ? "opacity-75" : ""}`}
+                    onClick={() => {
+                      markAsRead(notif.id);
+                      setIsOpen(false);
+                    }}
+                    className={`block p-4 hover:bg-white/[0.04] transition-colors relative group ${
+                      notif.read ? "opacity-70" : ""
+                    }`}
                   >
                     {!notif.read && (
-                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#60A5FA]" />
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#38BDF8]" />
                     )}
 
-                    <div className="flex gap-4 items-start pl-2">
+                    <div className="flex gap-3.5 items-start pl-1">
                       <div
-                        className={`mt-1 w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-gradient-to-tr border ${getGradient(notif.type)}`}
+                        className={`mt-0.5 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-gradient-to-tr border ${getGradient(
+                          notif.category,
+                        )}`}
                       >
-                        {getIcon(notif.type)}
+                        {getIcon(notif.category)}
                       </div>
-                      <div className="flex-1 space-y-1">
-                        <p
-                          className={`text-sm leading-tight ${notif.read ? "text-zinc-400" : "text-white font-medium"}`}
-                        >
+                      <div className="flex-1 space-y-0.5 min-w-0">
+                        <p className="text-xs font-bold text-white truncate">
+                          {notif.title}
+                        </p>
+                        <p className="text-xs leading-snug text-zinc-300 line-clamp-2">
                           {notif.message}
                         </p>
-                        <p className="text-xs font-medium text-zinc-500">
-                          {notif.time}
+                        <p className="text-[10px] font-medium text-zinc-500 pt-0.5">
+                          {notif.timestamp}
                         </p>
                       </div>
                       <div className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ArrowUpRight className="w-4 h-4 text-zinc-500" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
                       </div>
                     </div>
                   </Link>
@@ -179,13 +169,13 @@ export function NotificationDropdown() {
             )}
           </div>
 
-          <div className="p-3 border-t border-white/10 bg-white/[0.01]">
+          <div className="p-3 border-t border-white/10 bg-white/[0.02]">
             <Link
-              href="/settings"
+              href="/notifications"
               onClick={() => setIsOpen(false)}
-              className="block w-full text-center text-xs font-semibold text-zinc-400 hover:text-white transition-colors py-2"
+              className="block w-full text-center text-xs font-bold text-[#38BDF8] hover:text-[#60A5FA] transition-colors py-1.5"
             >
-              Notification Settings
+              View All Ecosystem Activity →
             </Link>
           </div>
         </div>

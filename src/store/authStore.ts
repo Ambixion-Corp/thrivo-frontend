@@ -1,8 +1,8 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
 import { UserRole } from "@/features/feed/types";
 
-interface User {
+export interface User {
   id: string;
   name: string;
   email: string;
@@ -36,6 +36,7 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: "unify-auth-storage",
+      storage: createJSONStorage(() => localStorage),
     },
   ),
 );

@@ -4,6 +4,8 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { RightSidebar } from "@/components/layout/RightSidebar";
 import { SmoothScroll } from "@/providers/SmoothScroll";
 import { AuthGuard } from "@/components/auth/AuthGuard";
+import { CartDrawer } from "@/features/products/components/CartDrawer";
+import { CommandPalette } from "@/components/layout/CommandPalette";
 
 export default function DashboardLayout({
   children,
@@ -23,6 +25,8 @@ export default function DashboardLayout({
           </div>
           <RightSidebar />
           <MobileNav />
+          <CartDrawer />
+          <CommandPalette />
         </div>
       </SmoothScroll>
     </AuthGuard>

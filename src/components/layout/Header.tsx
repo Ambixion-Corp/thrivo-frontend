@@ -1,41 +1,60 @@
 "use client";
 
-import { Search, LogIn } from "lucide-react";
+import { Search, LogIn, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { NotificationDropdown } from "./NotificationDropdown";
+import { useCartStore, selectTotalItems } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
+import { useCommandPaletteStore } from "@/store/commandPaletteStore";
 
 export function Header() {
-  const { user, isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const { items, openDrawer } = useCartStore();
+  const openCommandPalette = useCommandPaletteStore((s) => s.open);
+  const totalItems = selectTotalItems({ items } as never);
 
   return (
     <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-border bg-background/80 backdrop-blur-md px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
       <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-        {/* Search Bar */}
-        <form className="relative flex flex-1" action="/search" method="GET">
-          <label htmlFor="search-field" className="sr-only">
-            Search
-          </label>
+        {/* Search Bar / Quick Launcher */}
+        <button
+          type="button"
+          onClick={openCommandPalette}
+          className="relative flex flex-1 items-center text-left py-2 px-3 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/40 group transition-colors my-2"
+        >
           <Search
-            className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-muted-foreground ml-2"
+            className="h-4 w-4 mr-2.5 text-muted-foreground group-hover:text-[#38BDF8] transition-colors"
             aria-hidden="true"
           />
-          <input
-            id="search-field"
-            className="block h-full w-full border-0 py-0 pl-9 pr-12 text-foreground bg-transparent placeholder:text-muted-foreground focus:ring-0 sm:text-sm"
-            placeholder="Search founders, startups, investors..."
-            type="search"
-            name="q"
-          />
-          <div className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 items-center pointer-events-none">
-            <kbd className="px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 bg-white/5 border border-white/10 rounded">
-              ⌘K
-            </kbd>
-          </div>
-        </form>
+          <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors hidden sm:inline">
+            Quick search startups, investors, products...
+          </span>
+          <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors sm:hidden">
+            Search...
+          </span>
+          <kbd className="ml-auto hidden sm:inline-flex items-center gap-1 rounded-md border border-border bg-muted/60 px-2 py-0.5 text-[10px] font-mono font-bold text-muted-foreground">
+            ⌘K
+          </kbd>
+        </button>
 
-        <div className="flex items-center gap-x-4 lg:gap-x-6">
+        <div className="flex items-center gap-x-3 sm:gap-x-4 lg:gap-x-5">
+          {/* Shopping Cart Button */}
+          <button
+            type="button"
+            onClick={openDrawer}
+            className="relative p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+            title="Shopping Cart"
+          >
+            <span className="sr-only">Open cart</span>
+            <ShoppingBag className="w-5 h-5" />
+            {totalItems > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-[10px] font-black text-black shadow-md animate-in zoom-in">
+                {totalItems > 99 ? "99+" : totalItems}
+              </span>
+            )}
+          </button>
+
           {/* Notifications */}
           <NotificationDropdown />
 
@@ -64,7 +83,7 @@ export function Header() {
                   </div>
                 ) : (
                   <div className="w-full h-full rounded-full bg-[#0F172A] flex items-center justify-center font-bold text-white text-xs">
-                    {user.name?.charAt(0) || "U"}
+                    {user.name?.charAt(0).toUpperCase() || "U"}
                   </div>
                 )}
               </div>

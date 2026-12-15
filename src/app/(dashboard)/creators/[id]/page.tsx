@@ -11,10 +11,11 @@ export default async function CreatorProfilePage() {
           <div className="flex items-center gap-6">
             <div className="w-24 h-24 rounded-full overflow-hidden bg-black border-4 border-zinc-900">
               <Image
-                src="https://api.dicebear.com/7.x/avataaars/svg?seed=Leon"
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80"
                 alt="Creator"
                 width={96}
                 height={96}
+                className="w-full h-full object-cover"
               />
             </div>
             <div>

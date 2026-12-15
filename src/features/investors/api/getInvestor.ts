@@ -38,7 +38,8 @@ const mockInvestors: InvestorProfile[] = [
     firmName: "NextGen Ventures",
     headline: "Partner at NextGen Ventures | Seed & Series A",
     bio: "Ex-founder turned VC. I love backing technical founders building the next generation of B2B SaaS and AI platforms. Have led investments in over 30 successful startups.",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
     location: "San Francisco, CA",
     stages: ["Seed", "Series A"],
     sectors: ["AI", "SaaS"],
@@ -87,7 +88,8 @@ const mockInvestors: InvestorProfile[] = [
     firmName: "Horizon Capital",
     headline: "Angel Investor | Fintech & DeepTech",
     bio: "Early stage angel investor with a focus on fintech infrastructure and deeptech. Always looking for contrarian ideas.",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=240&auto=format&fit=crop&q=80",
     location: "New York, NY",
     stages: ["Pre-seed", "Seed"],
     sectors: ["Fintech", "DeepTech"],
@@ -136,7 +138,8 @@ const mockInvestors: InvestorProfile[] = [
     firmName: "Elevate Partners",
     headline: "General Partner | Consumer Tech",
     bio: "Building the future of consumer experiences. I invest in marketplaces, social networks, and D2C brands that have strong community moats.",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80",
     location: "Los Angeles, CA",
     stages: ["Series A", "Series B+"],
     sectors: ["Consumer", "SaaS"],
@@ -185,7 +188,8 @@ const mockInvestors: InvestorProfile[] = [
     firmName: "Catalyst Fund",
     headline: "Managing Partner at Catalyst Fund",
     bio: "Passionate about sustainable tech and AI. 15 years operating experience before moving to the dark side of VC.",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Elena",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=240&auto=format&fit=crop&q=80",
     location: "Austin, TX",
     stages: ["Seed"],
     sectors: ["AI", "DeepTech"],
@@ -242,7 +246,8 @@ export const getInvestorById = async (
       firmName: backendData.fund_name || "Venture Fund",
       headline: backendData.tagline || "Investing in startups",
       bio: "An investor on Unify.",
-      avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Investor",
+      avatarUrl:
+        "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=240&auto=format&fit=crop&q=80",
       location: backendData.location || "Global",
       stages: ["Seed"],
       sectors: backendData.focus_sectors
@@ -270,7 +275,15 @@ export const getInvestorById = async (
     };
   } catch {
     // Fallback to mock data if backend fails
-    const investor = mockInvestors.find((inv) => inv.id === id);
+    const normalized = id.toLowerCase().replace("_", "-");
+    const investor =
+      mockInvestors.find(
+        (inv) =>
+          inv.id === id ||
+          inv.id === normalized ||
+          inv.id.replace("-", "_") === id ||
+          inv.id.endsWith(id.replace(/\D/g, "")),
+      ) || mockInvestors[0];
     return investor || null;
   }
 };

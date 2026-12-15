@@ -4,7 +4,6 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { getFeed } from "../api/getFeed";
 import { FeedCard } from "./FeedCard";
 import { useEffect, useRef } from "react";
-
 import { UserRole } from "../types";
 
 interface FeedProps {
@@ -41,29 +40,26 @@ export function Feed({ role = "founder" }: FeedProps) {
 
   if (status === "pending") {
     return (
-      <div className="h-[calc(100vh-4rem)] w-full flex flex-col items-center justify-center overflow-hidden py-6 gap-8">
-        <div className="w-full max-w-[450px] aspect-[9/16] rounded-[2rem] bg-card border border-border animate-pulse shadow-xl" />
+      <div className="w-full flex flex-col items-center justify-center py-2 gap-6">
+        <div className="w-full max-w-[375px] aspect-[9/15.2] rounded-[28px] bg-white/[0.04] border border-white/10 animate-pulse shadow-2xl" />
       </div>
     );
   }
 
   if (status === "error") {
     return (
-      <div className="py-20 text-center text-red-500">
-        Error loading feed. Please try again.
+      <div className="py-20 text-center text-rose-400">
+        Error loading pitch reels. Please try again.
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center gap-6 w-full h-full overflow-y-auto no-scrollbar py-2 max-w-2xl mx-auto snap-y snap-mandatory scroll-smooth">
+    <div className="flex flex-col items-center gap-8 w-full mx-auto">
       {data.pages.map((page, pageIndex) => (
         <div key={pageIndex} className="contents">
           {page.items.map((item) => (
-            <div
-              key={item.id}
-              className="w-full snap-center flex justify-center"
-            >
+            <div key={item.id} className="w-full flex justify-center">
               <FeedCard item={item} role={role} />
             </div>
           ))}
@@ -72,13 +68,13 @@ export function Feed({ role = "founder" }: FeedProps) {
 
       <div
         ref={loadMoreRef}
-        className="w-full flex items-center justify-center py-6 snap-start"
+        className="w-full flex items-center justify-center py-6"
       >
         {isFetchingNextPage ? (
-          <div className="h-8 w-8 rounded-full border-4 border-muted border-t-[#38BDF8] animate-spin" />
+          <div className="h-7 w-7 rounded-full border-2 border-zinc-700 border-t-[#2EE59D] animate-spin" />
         ) : !hasNextPage ? (
-          <p className="text-muted-foreground text-sm font-medium">
-            You&apos;ve reached the end!
+          <p className="text-zinc-500 text-xs font-medium">
+            You&apos;re all caught up on live pitches
           </p>
         ) : null}
       </div>

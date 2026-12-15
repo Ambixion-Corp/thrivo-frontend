@@ -178,6 +178,7 @@ export default function LandingPage() {
                       src="/startup_feed_1.png"
                       alt="Synthetix AI Pitch Preview"
                       fill
+                      sizes="(max-width: 768px) 100vw, 600px"
                       className="object-cover group-hover/media:scale-105 transition-transform duration-500 opacity-80"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
@@ -561,10 +562,10 @@ export default function LandingPage() {
               </div>
               <h3 className="font-bold text-xl mb-8">Project: MVP Design</h3>
 
-              <div className="space-y-8 relative before:absolute before:inset-0 before:left-[11px] md:before:left-1/2 before:-translate-x-1/2 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary before:to-border">
+              <div className="space-y-8 relative before:absolute before:inset-0 before:left-[11px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-primary before:to-border">
                 <div className="relative flex items-center group is-active">
-                  <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full border-4 border-background bg-primary text-black shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2 shadow-sm" />
-                  <div className="flex-1 min-w-0 md:w-[calc(50%-1.5rem)] md:flex-initial p-4 glass-panel rounded-xl ml-8 md:ml-0 md:mr-auto">
+                  <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full border-4 border-background bg-primary text-black shrink-0  shadow-sm" />
+                  <div className="flex-1 min-w-0 p-4 glass-panel rounded-xl ml-4">
                     <div className="text-sm font-bold text-foreground mb-1">
                       Funds Deposited
                     </div>
@@ -575,8 +576,8 @@ export default function LandingPage() {
                 </div>
 
                 <div className="relative flex items-center group">
-                  <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full border-4 border-background bg-muted-foreground shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2" />
-                  <div className="flex-1 min-w-0 md:w-[calc(50%-1.5rem)] md:flex-initial p-4 glass-panel rounded-xl ml-8 md:ml-0 md:ml-auto border-border opacity-60">
+                  <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full border-4 border-background bg-muted-foreground shrink-0 " />
+                  <div className="flex-1 min-w-0 p-4 glass-panel rounded-xl ml-4 border-border opacity-60">
                     <div className="text-sm font-bold text-foreground mb-1">
                       Milestone 1 Met
                     </div>
@@ -587,8 +588,8 @@ export default function LandingPage() {
                 </div>
 
                 <div className="relative flex items-center group">
-                  <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full border-4 border-background bg-muted-foreground shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2" />
-                  <div className="flex-1 min-w-0 md:w-[calc(50%-1.5rem)] md:flex-initial p-4 glass-panel rounded-xl ml-8 md:ml-0 md:mr-auto border-border opacity-60">
+                  <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full border-4 border-background bg-muted-foreground shrink-0 " />
+                  <div className="flex-1 min-w-0 p-4 glass-panel rounded-xl ml-4 border-border opacity-60">
                     <div className="text-sm font-bold text-foreground mb-1">
                       Completed
                     </div>
@@ -678,7 +679,7 @@ export default function LandingPage() {
               Unify Pro <Zap className="w-5 h-5 text-primary" />
             </h3>
             <div className="text-4xl font-extrabold mb-6">
-              $10
+              $49
               <span className="text-lg text-muted-foreground font-normal">
                 /mo
               </span>

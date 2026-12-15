@@ -63,7 +63,8 @@ export function SignupForm() {
       name: `${firstName} ${lastName}`,
       email: email,
       role: selectedRole,
-      avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${firstName}`,
+      avatar:
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
     });
 
     router.push("/feed");

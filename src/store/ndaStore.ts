@@ -72,7 +72,7 @@ export const useNDAStore = create<NDAState>()(
       },
     }),
     {
-      name: "thrivo-nda-records",
+      name: "Unify-nda-records",
       storage: createJSONStorage(() => localStorage),
     },
   ),

@@ -64,7 +64,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
               priority
             />
             <div className="absolute top-4 left-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 text-xs font-bold text-white flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#00C6D8]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
               {product.category}
             </div>
           </div>
@@ -78,7 +78,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                   onClick={() => setSelectedImage(idx)}
                   className={`relative w-24 h-20 rounded-2xl overflow-hidden border-2 transition-all ${
                     selectedImage === idx
-                      ? "border-[#00C6D8] shadow-[0_0_15px_rgba(0,198,216,0.3)]"
+                      ? "border-[#38BDF8] shadow-[0_0_15px_rgba(56,189,248,0.3)]"
                       : "border-zinc-800 opacity-60 hover:opacity-100"
                   }`}
                 >
@@ -98,7 +98,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
         <div className="space-y-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#00C6D8]">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-[#38BDF8]">
                 By {product.startupName}
               </span>
               <span className="text-zinc-600">•</span>
@@ -143,12 +143,12 @@ export function ProductDetail({ product }: ProductDetailProps) {
                     onClick={() => setSelectedVariant(v.id)}
                     className={`p-3.5 rounded-2xl border text-left transition-all ${
                       selectedVariant === v.id
-                        ? "bg-[#00C6D8]/10 border-[#00C6D8] text-white shadow-[0_0_20px_rgba(0,198,216,0.15)]"
+                        ? "bg-[#38BDF8]/10 border-[#38BDF8] text-white shadow-[0_0_20px_rgba(56,189,248,0.15)]"
                         : "bg-zinc-900/50 border-zinc-800 text-zinc-400 hover:border-zinc-700"
                     }`}
                   >
                     <div className="text-sm font-bold text-white">{v.name}</div>
-                    <div className="text-xs text-[#8DEE5F] font-semibold mt-0.5">
+                    <div className="text-xs text-[#60A5FA] font-semibold mt-0.5">
                       ${v.price.toLocaleString()}
                     </div>
                   </button>
@@ -167,18 +167,18 @@ export function ProductDetail({ product }: ProductDetailProps) {
               >
                 {addedAnimation ? (
                   <>
-                    <Check className="w-4 h-4 text-[#8DEE5F]" /> Added to Cart!
+                    <Check className="w-4 h-4 text-[#60A5FA]" /> Added to Cart!
                   </>
                 ) : (
                   <>
-                    <Plus className="w-4 h-4 text-[#00C6D8]" /> Add to Cart
+                    <Plus className="w-4 h-4 text-[#38BDF8]" /> Add to Cart
                   </>
                 )}
               </button>
 
               <Link
                 href={`/products/${product.id}/checkout`}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] text-black font-extrabold text-sm flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(0,198,216,0.4)] transition-all active:scale-[0.99]"
+                className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#38BDF8] to-[#60A5FA] text-black font-extrabold text-sm flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(56,189,248,0.4)] transition-all active:scale-[0.99]"
               >
                 <ShoppingBag className="w-4 h-4" /> Buy Now
                 <ArrowRight className="w-4 h-4" />
@@ -187,12 +187,12 @@ export function ProductDetail({ product }: ProductDetailProps) {
 
             <div className="grid grid-cols-2 gap-4 text-xs text-zinc-400 pt-2 border-t border-zinc-800">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#00C6D8]" />
+                <Truck className="w-4 h-4 text-[#38BDF8]" />
                 Free Global Express Shipping
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#8DEE5F]" />
-                Thrivo Escrow & Buyer Guarantee
+                <ShieldCheck className="w-4 h-4 text-[#60A5FA]" />
+                Unify Escrow & Buyer Guarantee
               </div>
             </div>
           </div>
@@ -210,7 +210,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
               key={feat}
               className="flex items-center gap-3 p-4 rounded-2xl bg-black/40 border border-white/5"
             >
-              <div className="w-6 h-6 rounded-full bg-[#8DEE5F]/20 text-[#8DEE5F] flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-full bg-[#60A5FA]/20 text-[#60A5FA] flex items-center justify-center shrink-0">
                 <Check className="w-3.5 h-3.5" />
               </div>
               <span className="text-sm font-semibold text-zinc-200">

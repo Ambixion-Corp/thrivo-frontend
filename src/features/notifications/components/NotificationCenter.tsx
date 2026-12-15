@@ -44,9 +44,9 @@ export function NotificationCenter() {
   const getCategoryIcon = (category: NotificationCategory) => {
     switch (category) {
       case "security":
-        return <ShieldCheck className="w-5 h-5 text-[#8DEE5F]" />;
+        return <ShieldCheck className="w-5 h-5 text-[#60A5FA]" />;
       case "deals":
-        return <CircleDollarSign className="w-5 h-5 text-[#00C6D8]" />;
+        return <CircleDollarSign className="w-5 h-5 text-[#38BDF8]" />;
       case "orders":
         return <ShoppingBag className="w-5 h-5 text-amber-400" />;
       case "messages":
@@ -59,9 +59,9 @@ export function NotificationCenter() {
   const getCategoryBadgeClass = (category: NotificationCategory) => {
     switch (category) {
       case "security":
-        return "bg-[#8DEE5F]/10 text-[#8DEE5F] border-[#8DEE5F]/20";
+        return "bg-[#60A5FA]/10 text-[#60A5FA] border-[#60A5FA]/20";
       case "deals":
-        return "bg-[#00C6D8]/10 text-[#00C6D8] border-[#00C6D8]/20";
+        return "bg-[#38BDF8]/10 text-[#38BDF8] border-[#38BDF8]/20";
       case "orders":
         return "bg-amber-500/10 text-amber-400 border-amber-500/20";
       case "messages":
@@ -76,10 +76,10 @@ export function NotificationCenter() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#00C6D8]/20 to-[#8DEE5F]/20 flex items-center justify-center border border-white/10 relative">
-            <Bell className="w-6 h-6 text-[#00C6D8]" />
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#38BDF8]/20 to-[#60A5FA]/20 flex items-center justify-center border border-white/10 relative">
+            <Bell className="w-6 h-6 text-[#38BDF8]" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#8DEE5F] text-[9px] font-black text-black shadow-md">
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#60A5FA] text-[9px] font-black text-black shadow-md">
                 {unreadCount}
               </span>
             )}
@@ -101,7 +101,7 @@ export function NotificationCenter() {
               onClick={markAllAsRead}
               className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-zinc-300 hover:text-white transition-colors border border-white/10 flex items-center gap-1.5"
             >
-              <CheckCheck className="w-3.5 h-3.5 text-[#00C6D8]" /> Mark all
+              <CheckCheck className="w-3.5 h-3.5 text-[#38BDF8]" /> Mark all
               read
             </button>
           )}
@@ -164,7 +164,7 @@ export function NotificationCenter() {
               className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group ${
                 notif.read
                   ? "bg-zinc-900/40 border-zinc-800/80 opacity-80"
-                  : "bg-zinc-900/80 border-white/10 shadow-[0_0_20px_rgba(0,198,216,0.05)]"
+                  : "bg-zinc-900/80 border-white/10 shadow-[0_0_20px_rgba(56,189,248,0.05)]"
               }`}
             >
               <div className="flex items-start gap-4 flex-1 min-w-0">
@@ -185,7 +185,7 @@ export function NotificationCenter() {
                       {notif.title}
                     </h4>
                     {!notif.read && (
-                      <span className="w-2 h-2 rounded-full bg-[#00C6D8] shrink-0" />
+                      <span className="w-2 h-2 rounded-full bg-[#38BDF8] shrink-0" />
                     )}
                   </div>
 

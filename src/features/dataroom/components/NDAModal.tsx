@@ -89,7 +89,7 @@ export function NDAModal({
             {/* Header */}
             <div className="flex items-start justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#00C6D8]/10 border border-[#00C6D8]/20 flex items-center justify-center text-[#00C6D8]">
+                <div className="w-12 h-12 rounded-2xl bg-[#38BDF8]/10 border border-[#38BDF8]/20 flex items-center justify-center text-[#38BDF8]">
                   <FileCheck2 className="w-6 h-6" />
                 </div>
                 <div>
@@ -97,7 +97,7 @@ export function NDAModal({
                     Execute Digital NDA
                   </h3>
                   <p className="text-xs text-zinc-400 font-medium flex items-center gap-1.5 mt-0.5">
-                    <Building className="w-3.5 h-3.5 text-[#00C6D8]" />
+                    <Building className="w-3.5 h-3.5 text-[#38BDF8]" />
                     Confidential Due Diligence for{" "}
                     <span className="text-white font-semibold">
                       {startupName}
@@ -118,7 +118,7 @@ export function NDAModal({
             <div className="flex-1 overflow-y-auto space-y-4 pr-1">
               <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-xs text-zinc-300 space-y-3 leading-relaxed">
                 <div className="flex items-center gap-2 text-white font-bold pb-2 border-b border-zinc-800">
-                  <FileText className="w-4 h-4 text-[#8DEE5F]" />
+                  <FileText className="w-4 h-4 text-[#60A5FA]" />
                   MUTUAL NON-DISCLOSURE & PROPRIETARY EVALUATION COVENANT
                 </div>
 
@@ -173,7 +173,7 @@ export function NDAModal({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Sarah Jenkins"
-                      className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00C6D8]"
+                      className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#38BDF8]"
                     />
                   </div>
 
@@ -191,7 +191,7 @@ export function NDAModal({
                       value={firmName}
                       onChange={(e) => setFirmName(e.target.value)}
                       placeholder="e.g. Apex Ventures"
-                      className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00C6D8]"
+                      className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#38BDF8]"
                     />
                   </div>
                 </div>
@@ -210,7 +210,7 @@ export function NDAModal({
                       type="text"
                       value={signerTitle}
                       onChange={(e) => setSignerTitle(e.target.value)}
-                      className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00C6D8]"
+                      className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#38BDF8]"
                     />
                   </div>
 
@@ -228,7 +228,7 @@ export function NDAModal({
                       value={signature}
                       onChange={(e) => setSignature(e.target.value)}
                       placeholder="Type your full legal name"
-                      className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm font-serif italic text-[#00C6D8] focus:outline-none focus:border-[#00C6D8]"
+                      className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm font-serif italic text-[#38BDF8] focus:outline-none focus:border-[#38BDF8]"
                     />
                   </div>
                 </div>
@@ -238,7 +238,7 @@ export function NDAModal({
                     type="checkbox"
                     checked={isAccredited}
                     onChange={(e) => setIsAccredited(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-zinc-700 bg-zinc-900 text-[#00C6D8] focus:ring-[#00C6D8]"
+                    className="mt-0.5 h-4 w-4 rounded border-zinc-700 bg-zinc-900 text-[#38BDF8] focus:ring-[#38BDF8]"
                   />
                   <span className="text-xs text-zinc-300 leading-relaxed">
                     I declare and certify under penalty of perjury that I am an{" "}
@@ -264,7 +264,7 @@ export function NDAModal({
                 form="nda-form"
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] text-black font-extrabold text-sm flex items-center gap-2 hover:shadow-[0_0_20px_rgba(0,198,216,0.35)] transition-all active:scale-[0.99] disabled:opacity-50"
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#60A5FA] text-black font-extrabold text-sm flex items-center gap-2 hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] transition-all active:scale-[0.99] disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Generating Audit Seal...</span>

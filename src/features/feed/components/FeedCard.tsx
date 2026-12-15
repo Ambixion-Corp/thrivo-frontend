@@ -4,241 +4,388 @@ import { FeedItem, UserRole } from "../types";
 import {
   Heart,
   MessageCircle,
-  Share2,
-  Target,
-  MoreHorizontal,
   Bookmark,
+  Redo2,
   Lock,
-  Sparkles,
-  DollarSign,
+  BarChart3,
+  Check,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { RequestAccessModal } from "@/features/escrow/components/RequestAccessModal";
 import { useRouter } from "next/navigation";
+import { useActiveDealStore } from "@/store/activeDealStore";
+
+function parseCount(val: string): number {
+  if (!val) return 0;
+  const clean = val.toLowerCase().trim();
+  if (clean.endsWith("k")) {
+    return Math.round(parseFloat(clean) * 1000);
+  }
+  if (clean.endsWith("m")) {
+    return Math.round(parseFloat(clean) * 1000000);
+  }
+  return parseInt(clean, 10) || 0;
+}
+
+function formatCount(num: number): string {
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+  }
+  if (num >= 1000) {
+    return (num / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+  }
+  return num.toString();
+}
 
 interface FeedCardProps {
   item: FeedItem;
   role?: UserRole;
 }
 
-export function FeedCard({ item, role = "founder" }: FeedCardProps) {
+export function FeedCard({ item }: FeedCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [liked, setLiked] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [likesCount, setLikesCount] = useState<number>(() =>
+    parseCount(item.likesCount),
+  );
+  const [savesCount, setSavesCount] = useState<number>(() =>
+    parseCount(item.savesCount),
+  );
+  const [copied, setCopied] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
+  const handleLike = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (liked) {
+      setLiked(false);
+      setLikesCount((c) => Math.max(0, c - 1));
+    } else {
+      setLiked(true);
+      setLikesCount((c) => c + 1);
+    }
+  };
+
+  const handleSave = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (saved) {
+      setSaved(false);
+      setSavesCount((c) => Math.max(0, c - 1));
+    } else {
+      setSaved(true);
+      setSavesCount((c) => c + 1);
+    }
+  };
+
+  const handleShare = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard
+        .writeText(window.location.href)
+        .then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        })
+        .catch(() => {
+          // Fallback if clipboard permission is denied
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        });
+    }
+  };
+
+  const { activeDeal, setActiveDeal, setMobileSheetOpen } =
+    useActiveDealStore();
+  const isSelected = activeDeal?.id === item.id;
+
+  // Automatically sync Contextual Deal Sheet when user scrolls this Reel into center view
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setActiveDeal(item);
+        }
+      },
+      { threshold: 0.65 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [item, setActiveDeal]);
+
   const handleAccessGranted = () => {
-    // Navigate to the founder's profile upon access granted
     router.push(`/founders/${item.founderId}`);
   };
 
   return (
     <>
       <motion.div
-        initial={{ opacity: 0, y: 15 }}
+        ref={cardRef}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        className="w-full max-w-[420px] mx-auto bg-black sm:bg-[#0A0A0A]/80 sm:backdrop-blur-2xl sm:border sm:border-white/10 sm:hover:border-white/20 sm:rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.6)] flex flex-col mb-6 transition-colors duration-500"
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        onClick={() => setActiveDeal(item)}
+        className="w-full flex items-end justify-center gap-3 sm:gap-4 select-none"
       >
-        {/* 1. Header Area */}
-        <div className="flex items-center justify-between p-3 sm:p-4">
-          <Link
-            href={`/founders/${item.founderId}`}
-            className="flex items-center gap-3"
-          >
-            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[1.5px]">
-              <div className="h-full w-full bg-[#0A0A0A] rounded-full flex items-center justify-center text-xs font-bold text-white overflow-hidden relative">
-                <span className="z-10">{item.founderName.charAt(0)}</span>
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-white text-[14px] hover:text-[#38BDF8] transition-colors leading-none tracking-tight">
-                {item.founderUsername}
-              </span>
-              <span className="text-[11px] text-[#38BDF8] mt-0.5 font-medium tracking-wide">
-                VERIFIED FOUNDER
-              </span>
-            </div>
-          </Link>
-          <button className="text-muted-foreground hover:text-foreground p-1">
-            <MoreHorizontal className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* 2. Media Area */}
-        <motion.div
-          whileHover={{ scale: 0.98 }}
-          transition={{ type: "spring", stiffness: 400, damping: 30 }}
-          className="relative w-full aspect-[9/16] bg-black cursor-pointer overflow-hidden rounded-md sm:rounded-none group"
+        {/* 9:16 Vertical Pitch Reel Container (Slide 1 Center Stage) */}
+        <div
+          className={`relative w-full max-w-[360px] sm:max-w-[375px] aspect-[9/15.2] rounded-[28px] overflow-hidden bg-[#111115] cursor-pointer transition-all duration-300 shadow-[0_20px_60px_rgba(0,0,0,0.75)] ${
+            isSelected
+              ? "border border-white/25 ring-1 ring-white/10"
+              : "border border-white/10 hover:border-white/20"
+          }`}
         >
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.4 }}
-            className="w-full h-full relative"
-          >
-            <Image
-              src={item.imageUrl || "/feed-placeholder.png"}
-              alt="Startup Showcase"
-              fill
-              className="object-cover"
-              priority
-              unoptimized
-            />
-          </motion.div>
+          {/* Full-Bleed Vertical Founder Pitch Media */}
+          <Image
+            src={
+              item.imageUrl ||
+              "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=900&auto=format&fit=crop&q=85"
+            }
+            alt={item.startupName}
+            fill
+            sizes="(max-width: 640px) 92vw, 380px"
+            className="object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+            priority
+            unoptimized
+          />
 
-          {/* Top Badges */}
-          <div className="absolute top-3 left-3 flex gap-2">
-            <div className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
-              <span className="text-[9px] font-bold text-white tracking-wider uppercase">
-                Live Demo
+          {/* Top & Bottom Cinema Scrims */}
+          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/75 via-black/30 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/95 via-black/65 to-transparent pointer-events-none" />
+
+          {/* Top Floating Glassmorphic Telemetry Pills (Slide 1 Top Overlay) */}
+          <div className="absolute top-4 inset-x-3 flex flex-col items-center gap-2 z-10 pointer-events-none">
+            <div className="px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 flex items-center gap-2 shadow-lg">
+              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+              <span className="text-[11px] font-bold text-white tracking-wider uppercase">
+                {item.roundLabel || "LIVE PITCH • SEED ROUND"}
               </span>
             </div>
-            {role === "investor" && item.ticketSize && (
-              <div className="px-2.5 py-1 rounded-full bg-[#38BDF8]/80 backdrop-blur-md flex items-center gap-1.5">
-                <Target className="w-3 h-3 text-black" />
-                <span className="text-[9px] font-bold text-black tracking-wider uppercase">
-                  {item.ticketSize}
-                </span>
-              </div>
-            )}
+
+            <div className="px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 flex items-center gap-1.5 shadow-lg">
+              <span className="text-[11px] font-medium text-zinc-200">
+                Stripe Verified:{" "}
+                <strong className="text-white">{item.mrr} MRR</strong>
+              </span>
+              <span className="text-[11px] font-bold text-[#2EE59D]">
+                ({item.momGrowth})
+              </span>
+            </div>
           </div>
 
-          {/* Request Access Overlay for Investors */}
-          {role === "investor" && (
-            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {/* Mobile-Only Inline Action Rail (Inside Right Edge on < sm screens) */}
+          <div
+            className="sm:hidden absolute right-2.5 bottom-20 z-20 flex flex-col items-center gap-2.5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="rounded-full bg-[#141418]/85 backdrop-blur-xl border border-white/15 py-3 px-2 flex flex-col items-center gap-3 shadow-xl">
               <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsModalOpen(true);
-                }}
-                className="px-6 py-3 rounded-full bg-white text-black font-extrabold text-sm hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(255,255,255,0.4)] flex items-center gap-2"
-              >
-                <Lock className="w-4 h-4" />
-                Request Data Room Access
-              </button>
-            </div>
-          )}
-        </motion.div>
-
-        {/* 3. Action Bar */}
-        <div className="flex flex-col px-3 sm:px-4 py-3">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-4">
-              <motion.button
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                className="hover:text-red-500 transition-colors group"
+                type="button"
+                onClick={handleLike}
+                className="flex flex-col items-center gap-0.5 text-white"
               >
                 <Heart
-                  className="w-[26px] h-[26px] text-foreground group-hover:text-red-500"
-                  strokeWidth={1.75}
+                  className={`w-4 h-4 transition-transform active:scale-125 ${
+                    liked ? "fill-rose-500 text-rose-500" : "text-white"
+                  }`}
                 />
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                className="hover:text-muted-foreground transition-colors"
+                <span className="text-[10px] font-semibold">
+                  {formatCount(likesCount)}
+                </span>
+              </button>
+              <Link
+                href="/messages"
+                className="flex flex-col items-center gap-0.5 text-white"
               >
-                <MessageCircle
-                  className="w-[26px] h-[26px] text-foreground"
-                  strokeWidth={1.75}
-                />
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                className="hover:text-muted-foreground transition-colors"
-              >
-                <Share2
-                  className="w-[26px] h-[26px] text-foreground"
-                  strokeWidth={1.75}
-                />
-              </motion.button>
-            </div>
-            <div>
-              <motion.button
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                className="hover:text-muted-foreground transition-colors"
+                <MessageCircle className="w-4 h-4" />
+                <span className="text-[10px] font-semibold">
+                  {item.commentsCount}
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleSave}
+                className="flex flex-col items-center gap-0.5 text-white"
               >
                 <Bookmark
-                  className="w-[26px] h-[26px] text-foreground"
-                  strokeWidth={1.75}
+                  className={`w-4 h-4 transition-colors ${
+                    saved ? "fill-[#2EE59D] text-[#2EE59D]" : "text-white"
+                  }`}
                 />
-              </motion.button>
+                <span className="text-[10px] font-semibold">
+                  {formatCount(savesCount)}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="flex flex-col items-center gap-0.5 text-white relative"
+                title="Share Pitch"
+              >
+                {copied ? (
+                  <Check className="w-4 h-4 text-[#2EE59D]" />
+                ) : (
+                  <Redo2 className="w-4 h-4" />
+                )}
+                <span className="text-[10px] font-semibold">
+                  {copied ? "Done" : "Share"}
+                </span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="rounded-2xl bg-[#141418]/90 backdrop-blur-xl border border-white/15 py-2.5 px-2 flex flex-col items-center gap-1 text-white shadow-xl"
+            >
+              <Lock className="w-4 h-4 text-[#2EE59D]" />
+              <span className="text-[9px] font-bold leading-tight text-center">
+                Unlock
+                <br />
+                NDA
+              </span>
+            </button>
+          </div>
+
+          {/* Bottom Overlay Inside Reel (Slide 1 Bottom Stack: Clean Founder Identity Row) */}
+          <div className="absolute inset-x-3.5 bottom-3.5 z-10 flex flex-col items-start gap-2">
+            {/* Founder Identity Row */}
+            <div className="w-full flex items-center justify-between gap-2 pt-0.5">
+              <Link
+                href={`/founders/${item.founderId}`}
+                onClick={(e) => e.stopPropagation()}
+                className="flex items-center gap-2.5 min-w-0 flex-1 group"
+              >
+                <div className="relative h-9 w-9 shrink-0 rounded-full overflow-hidden border border-white/30 bg-zinc-900">
+                  <Image
+                    src={item.founderAvatar}
+                    alt={item.founderName}
+                    fill
+                    sizes="36px"
+                    className="object-cover"
+                    unoptimized
+                  />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-xs sm:text-sm font-bold text-white group-hover:text-[#2EE59D] transition-colors truncate">
+                    {item.founderUsername} • {item.startupName}
+                  </span>
+                  <span className="text-[11px] text-zinc-300 truncate">
+                    {item.oneLiner}
+                  </span>
+                </div>
+              </Link>
+
+              {/* Mobile / Laptop Quick Deal Sheet Trigger (< xl) */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveDeal(item);
+                  setMobileSheetOpen(true);
+                }}
+                className="xl:hidden shrink-0 px-2.5 py-1.5 rounded-full bg-gradient-to-r from-[#2EE59D] via-[#38BDF8] to-[#A855F7] text-black font-bold text-[10px] flex items-center gap-1 shadow-md"
+              >
+                <BarChart3 className="w-3 h-3" />
+                Deal Sheet
+              </button>
             </div>
           </div>
+        </div>
 
-          {/* 4. Likes & Caption */}
-          <div className="text-[14px] font-bold text-white mb-1.5 tracking-tight">
-            1,248 likes
-          </div>
-
-          <div className="text-[14px] leading-[20px] text-zinc-300">
-            <span className="font-bold text-white mr-1.5 tracking-tight">
-              {item.startupUsername}
-            </span>
-            <span>
-              Launching{" "}
-              <span className="text-white font-medium">{item.startupName}</span>
-              ! {item.oneLiner}
-            </span>
-          </div>
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-1.5 mt-2">
-            {item.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[#38BDF8] text-[13px] hover:underline cursor-pointer"
-              >
-                #{tag.replace(/\s+/g, "")}
-              </span>
-            ))}
-          </div>
-
-          {/* View all comments */}
-          <div className="text-[13px] text-muted-foreground mt-2 cursor-pointer hover:text-zinc-300">
-            View all 48 comments
-          </div>
-
-          {/* Role Specific Action Button */}
-          {role === "investor" && (
+        {/* External Right-Side Floating Action Rail (Slide 1 Desktop & Tablet Pill Rail) */}
+        <div
+          className="hidden sm:flex flex-col items-center gap-3 pb-2 shrink-0"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Engagement Capsule */}
+          <div className="rounded-full bg-[#141419]/95 backdrop-blur-xl border border-white/10 py-4 px-3 flex flex-col items-center gap-4 shadow-[0_12px_32px_rgba(0,0,0,0.6)]">
             <button
-              onClick={() => setIsModalOpen(true)}
-              className="mt-3 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black font-extrabold text-xs flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(56,189,248,0.25)]"
+              type="button"
+              onClick={handleLike}
+              className="flex flex-col items-center gap-1 group"
             >
-              <Lock className="w-3.5 h-3.5" />
-              Request Data Room • {item.ticketSize || "Seed Allocation"}
+              <Heart
+                className={`w-5 h-5 transition-transform active:scale-125 ${
+                  liked
+                    ? "fill-rose-500 text-rose-500"
+                    : "text-white group-hover:text-rose-400"
+                }`}
+              />
+              <span className="text-[11px] font-semibold text-zinc-300">
+                {formatCount(likesCount)}
+              </span>
             </button>
-          )}
 
-          {role === "creator" && (
             <Link
-              href="/checkout"
-              className="mt-3 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black font-extrabold text-xs flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(56,189,248,0.25)]"
+              href="/messages"
+              className="flex flex-col items-center gap-1 group"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              Claim Creator Bounty • {item.bountyAmount || "$250"}
+              <MessageCircle className="w-5 h-5 text-white group-hover:text-[#38BDF8] transition-colors" />
+              <span className="text-[11px] font-semibold text-zinc-300">
+                {item.commentsCount}
+              </span>
             </Link>
-          )}
 
-          {role === "consumer" && (
-            <Link
-              href="/checkout"
-              className="mt-3 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-black font-extrabold text-xs flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(56,189,248,0.25)]"
+            <button
+              type="button"
+              onClick={handleSave}
+              className="flex flex-col items-center gap-1 group"
             >
-              <DollarSign className="w-3.5 h-3.5" />
-              Pre-Order Early Access • {item.price || "$29"}
-            </Link>
-          )}
+              <Bookmark
+                className={`w-5 h-5 transition-colors ${
+                  saved
+                    ? "fill-[#2EE59D] text-[#2EE59D]"
+                    : "text-white group-hover:text-[#2EE59D]"
+                }`}
+              />
+              <span className="text-[11px] font-semibold text-zinc-300">
+                {formatCount(savesCount)}
+              </span>
+            </button>
 
-          {/* Timestamp */}
-          <div className="text-[10px] text-muted-foreground uppercase mt-2.5 tracking-wide">
-            2 hours ago
+            <button
+              type="button"
+              onClick={handleShare}
+              className="flex flex-col items-center gap-1 group text-white hover:text-[#38BDF8] transition-colors relative"
+              title={copied ? "Link Copied!" : "Share Pitch"}
+            >
+              {copied ? (
+                <Check className="w-5 h-5 text-[#2EE59D]" />
+              ) : (
+                <Redo2 className="w-5 h-5" />
+              )}
+              {copied && (
+                <span className="absolute -top-7 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-zinc-800 text-[9px] font-bold text-[#2EE59D] whitespace-nowrap shadow-md">
+                  Copied!
+                </span>
+              )}
+            </button>
           </div>
+
+          {/* Unlock NDA Capsule (Slide 1 Bottom Right Pill) */}
+          <button
+            type="button"
+            onClick={() => {
+              setActiveDeal(item);
+              setIsModalOpen(true);
+            }}
+            className="w-[62px] rounded-2xl bg-[#141419]/95 backdrop-blur-xl border border-white/10 hover:border-[#2EE59D]/50 py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 text-white transition-all shadow-[0_12px_32px_rgba(0,0,0,0.6)] group"
+          >
+            <Lock className="w-4 h-4 text-zinc-200 group-hover:text-[#2EE59D] transition-colors" />
+            <span className="text-[10px] font-semibold text-zinc-200 group-hover:text-white leading-tight text-center">
+              Unlock
+              <br />
+              NDA
+            </span>
+          </button>
         </div>
       </motion.div>
 

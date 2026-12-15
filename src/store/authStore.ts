@@ -26,7 +26,8 @@ export const useAuthStore = create<AuthState>()(
         name: "Alex Rivera",
         email: "alex@synthetix.ai",
         role: "founder",
-        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
+        avatar:
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
       },
       isAuthenticated: true,
       login: (user) => set({ user, isAuthenticated: true }),

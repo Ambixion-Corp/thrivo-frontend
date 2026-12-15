@@ -146,7 +146,7 @@ export const useOrderStore = create<OrderState>()(
       getOrderById: (orderId) => get().orders.find((o) => o.id === orderId),
     }),
     {
-      name: "thrivo_orders_storage",
+      name: "Unify_orders_storage",
       storage: createJSONStorage(() => localStorage),
     },
   ),

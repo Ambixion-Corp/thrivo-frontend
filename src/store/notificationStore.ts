@@ -37,7 +37,7 @@ const SEED_NOTIFICATIONS: EcosystemNotification[] = [
     category: "security",
     title: "Digital NDA Executed",
     message:
-      "Sarah Jenkins (Apex Ventures) signed the mutual confidentiality covenant for Thrivo.",
+      "Sarah Jenkins (Apex Ventures) signed the mutual confidentiality covenant for Unify.",
     timestamp: "10 minutes ago",
     read: false,
     link: "/startups/startup_1/dataroom",
@@ -126,7 +126,7 @@ export const useNotificationStore = create<NotificationState>()(
       clearAll: () => set({ notifications: [] }),
     }),
     {
-      name: "thrivo-notifications",
+      name: "Unify-notifications",
       storage: createJSONStorage(() => localStorage),
     },
   ),

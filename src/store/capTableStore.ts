@@ -51,7 +51,7 @@ const DEFAULT_SHAREHOLDERS: Shareholder[] = [
     role: "Founder",
     shareClass: "Common",
     shares: 5500000,
-    color: "#00C6D8",
+    color: "#38BDF8",
   },
   {
     id: "sh-2",
@@ -59,7 +59,7 @@ const DEFAULT_SHAREHOLDERS: Shareholder[] = [
     role: "Founder",
     shareClass: "Common",
     shares: 2500000,
-    color: "#8DEE5F",
+    color: "#60A5FA",
   },
   {
     id: "sh-3",
@@ -178,7 +178,7 @@ export const useCapTableStore = create<CapTableStoreState>()(
       },
     }),
     {
-      name: "thrivo_captable_storage",
+      name: "Unify_captable_storage",
       storage: createJSONStorage(() => localStorage),
     },
   ),

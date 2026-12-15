@@ -49,7 +49,7 @@
 }
 
 :root {
-  --background: oklch(0.15 0.02 260);
+  --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.98 0.01 240);
   --card: oklch(0.2 0.02 260);
   --card-foreground: oklch(0.98 0.01 240);
@@ -71,7 +71,7 @@
 }
 
 .dark {
-  --background: oklch(0.15 0.02 260);
+  --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.98 0.01 240);
   --card: oklch(0.2 0.02 260);
   --card-foreground: oklch(0.98 0.01 240);
@@ -91,12 +91,21 @@
   --ring: oklch(0.7 0.15 235);
 }
 
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-x-hidden;
   }
   html {
     @apply font-sans;

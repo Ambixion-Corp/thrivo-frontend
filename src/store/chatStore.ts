@@ -33,7 +33,8 @@ const mockConversations: Conversation[] = [
     id: "conv_1",
     participantId: "1",
     participantName: "Dev Tribhuwan",
-    participantAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Dev",
+    participantAvatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80",
     unreadCount: 2,
     messages: [
       {
@@ -54,7 +55,8 @@ const mockConversations: Conversation[] = [
     id: "conv_2",
     participantId: "2",
     participantName: "Alex Rivera",
-    participantAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
+    participantAvatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
     unreadCount: 0,
     messages: [
       {
@@ -96,7 +98,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
       participantName: participantName || `Founder ${participantId}`,
       participantAvatar:
         participantAvatar ||
-        `https://api.dicebear.com/7.x/avataaars/svg?seed=${participantId}`,
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
       unreadCount: 0,
       messages: [
         {

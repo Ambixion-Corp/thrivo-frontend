@@ -116,5 +116,15 @@ export async function getAllProducts(): Promise<Product[]> {
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
-  return MOCK_PRODUCTS.find((p) => p.id === id) || null;
+  const normalized = id.toLowerCase().replace("_", "-");
+  const numMatch = id.replace(/\D/g, "");
+  const product =
+    MOCK_PRODUCTS.find(
+      (p) =>
+        p.id === id ||
+        p.id === normalized ||
+        p.id.replace("-", "_") === id ||
+        (numMatch && p.id.endsWith(numMatch)),
+    ) || MOCK_PRODUCTS[0];
+  return product || null;
 }

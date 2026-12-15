@@ -57,8 +57,8 @@ export function CartDrawer() {
               {/* Drawer Header */}
               <div className="p-6 border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#00C6D8]/20 to-[#8DEE5F]/20 flex items-center justify-center border border-white/10">
-                    <ShoppingBag className="w-5 h-5 text-[#00C6D8]" />
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#38BDF8]/20 to-[#60A5FA]/20 flex items-center justify-center border border-white/10">
+                    <ShoppingBag className="w-5 h-5 text-[#38BDF8]" />
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-white tracking-tight">
@@ -92,13 +92,13 @@ export function CartDrawer() {
                       </p>
                       <p className="text-xs text-zinc-400 max-w-xs mt-1">
                         Explore innovative products launched by builders across
-                        the Thrivo ecosystem.
+                        the Unify ecosystem.
                       </p>
                     </div>
                     <Link
                       href="/products"
                       onClick={closeDrawer}
-                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] text-black font-extrabold text-xs hover:shadow-[0_0_20px_rgba(0,198,216,0.3)] transition-all"
+                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#60A5FA] text-black font-extrabold text-xs hover:shadow-[0_0_20px_rgba(56,189,248,0.3)] transition-all"
                     >
                       Browse Marketplace
                     </Link>
@@ -122,7 +122,7 @@ export function CartDrawer() {
                       {/* Details */}
                       <div className="flex-1 min-w-0 flex flex-col justify-between">
                         <div>
-                          <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#00C6D8] uppercase tracking-wider mb-0.5">
+                          <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#38BDF8] uppercase tracking-wider mb-0.5">
                             <Building className="w-3 h-3" />
                             {item.startupName}
                           </div>
@@ -191,26 +191,26 @@ export function CartDrawer() {
                     </div>
                     <div className="flex items-center justify-between text-xs text-zinc-400">
                       <span>Platform Escrow Fee</span>
-                      <span className="text-[#8DEE5F] font-semibold">FREE</span>
+                      <span className="text-[#60A5FA] font-semibold">FREE</span>
                     </div>
                     <div className="flex items-center justify-between text-base font-extrabold text-white pt-2 border-t border-zinc-800">
                       <span>Total</span>
-                      <span className="text-xl text-transparent bg-clip-text bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F]">
+                      <span className="text-xl text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#60A5FA]">
                         ${subtotal.toLocaleString()}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-[11px] text-zinc-300">
-                    <ShieldCheck className="w-4 h-4 text-[#8DEE5F] shrink-0" />
-                    <span>Protected by Thrivo Escrow Buyer Guarantee.</span>
+                    <ShieldCheck className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                    <span>Protected by Unify Escrow Buyer Guarantee.</span>
                   </div>
 
                   <div className="space-y-2">
                     <Link
                       href="/checkout"
                       onClick={closeDrawer}
-                      className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#00C6D8] to-[#8DEE5F] text-black font-extrabold text-sm flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(0,198,216,0.35)] transition-all active:scale-[0.99]"
+                      className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#60A5FA] text-black font-extrabold text-sm flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(56,189,248,0.35)] transition-all active:scale-[0.99]"
                     >
                       Proceed to Checkout <ArrowRight className="w-4 h-4" />
                     </Link>

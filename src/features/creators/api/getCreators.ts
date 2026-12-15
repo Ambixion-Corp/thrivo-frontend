@@ -14,10 +14,11 @@ export interface Creator {
 
 const mockCreators: Creator[] = [
   {
-    id: "creator_1",
+    id: "creator-1",
     name: "Mia Chang",
     username: "@mia_builds",
-    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Mia",
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240&auto=format&fit=crop&q=80",
     bio: "Tech reviews & SaaS deep dives. Helping founders reach their first 10k users.",
     followers: 125000,
     platforms: ["youtube", "twitter"],
@@ -25,10 +26,11 @@ const mockCreators: Creator[] = [
     startingRate: "$500 / video",
   },
   {
-    id: "creator_2",
+    id: "creator-2",
     name: "Leon Scott",
     username: "@leon_hw",
-    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Leon",
+    avatar:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80",
     bio: "Hardware unboxings. Fast-paced 60fps tech aesthetics.",
     followers: 890000,
     platforms: ["tiktok", "instagram"],

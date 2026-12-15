@@ -8,19 +8,22 @@ export default function NetworkPage() {
       id: 1,
       name: "Alice Wonderland",
       role: "Investor",
-      avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alice",
+      avatar:
+        "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=240&auto=format&fit=crop&q=80",
     },
     {
       id: 2,
       name: "Bob Builder",
       role: "Founder",
-      avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob",
+      avatar:
+        "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=240&auto=format&fit=crop&q=80",
     },
     {
       id: 3,
       name: "Charlie Chaplin",
       role: "Creator",
-      avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Charlie",
+      avatar:
+        "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=240&auto=format&fit=crop&q=80",
     },
   ];
 

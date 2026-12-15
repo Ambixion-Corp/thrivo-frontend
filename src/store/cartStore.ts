@@ -85,7 +85,7 @@ export const useCartStore = create<CartState>()(
         set((state) => ({ isDrawerOpen: !state.isDrawerOpen })),
     }),
     {
-      name: "thrivo-cart-storage",
+      name: "Unify-cart-storage",
       storage: createJSONStorage(() => localStorage),
       // Don't persist drawer open state across page loads
       partialize: (state) => ({ items: state.items }) as CartState,

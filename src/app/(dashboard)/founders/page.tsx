@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getFeaturedFounders } from "@/features/founders/api/getFounder";
 import Link from "next/link";
+import Image from "next/image";
 import { Rocket, TrendingUp } from "lucide-react";
 
 export default function FoundersPage() {
@@ -51,10 +52,21 @@ export default function FoundersPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-[#38BDF8]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               <div className="flex items-start gap-4 relative">
-                <div className="h-16 w-16 shrink-0 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[2px]">
-                  <div className="h-full w-full rounded-full bg-background flex items-center justify-center text-xl font-bold">
-                    {founder.name.charAt(0)}
-                  </div>
+                <div className="h-16 w-16 shrink-0 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#2563EB] p-[2px] overflow-hidden relative">
+                  {founder.avatarUrl ? (
+                    <Image
+                      src={founder.avatarUrl}
+                      alt={founder.name}
+                      fill
+                      sizes="64px"
+                      className="rounded-full object-cover"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="h-full w-full rounded-full bg-background flex items-center justify-center text-xl font-bold">
+                      {founder.name.charAt(0)}
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex-1 min-w-0">

@@ -92,7 +92,8 @@ const SEARCH_DATASET: SearchRecord[] = [
     badge: "Lead VC",
     meta: "Marcus Thorne • $50M AUM",
     url: "/investors",
-    avatarSeed: "Marcus",
+    image:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80",
   },
   {
     id: "inv-2",
@@ -103,7 +104,8 @@ const SEARCH_DATASET: SearchRecord[] = [
     badge: "Syndicate",
     meta: "Elena Vance • $25M AUM",
     url: "/investors",
-    avatarSeed: "Elena",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=240&auto=format&fit=crop&q=80",
   },
   {
     id: "inv-3",
@@ -114,7 +116,8 @@ const SEARCH_DATASET: SearchRecord[] = [
     badge: "Angels",
     meta: "Sam Altman Syndicate • B2B SaaS",
     url: "/investors",
-    avatarSeed: "Sam",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80",
   },
 
   // Products
@@ -374,7 +377,7 @@ function SearchContent() {
                     />
                   ) : item.avatarSeed ? (
                     <Image
-                      src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.avatarSeed}`}
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80"
                       alt={item.title}
                       fill
                       className="object-cover"

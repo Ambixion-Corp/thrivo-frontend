@@ -8,6 +8,8 @@ const MOCK_FOUNDERS: Record<string, Founder> = {
     username: "@dev",
     headline: "Building the Operating System for Entrepreneurship",
     bio: "Serial entrepreneur passionate about removing friction from the startup journey. Previously built and scaled two B2B SaaS platforms. Now focused on unifying founders, creators, and investors through Unify.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80",
     location: "San Francisco, CA",
     socials: {
       twitter: "https://twitter.com/devtribhuwan",
@@ -59,6 +61,8 @@ const MOCK_FOUNDERS: Record<string, Founder> = {
     username: "@alexchen",
     headline: "AI Researcher turned Founder",
     bio: "Ex-DeepMind researcher building applied AI tools for developers. Obsessed with developer experience and generative models.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
     location: "London, UK",
     socials: {
       twitter: "https://twitter.com/alexchen",
@@ -90,16 +94,10 @@ const MOCK_FOUNDERS: Record<string, Founder> = {
  * Simulates fetching a founder profile by ID with a network delay.
  */
 export async function getFounderById(id: string): Promise<Founder> {
-  // Simulate network latency (500ms to 1.5s)
-  const delay = Math.floor(Math.random() * 1000) + 500;
-  await new Promise((r) => setTimeout(r, delay));
+  // Simulate network latency (200ms)
+  await new Promise((r) => setTimeout(r, 200));
 
-  const founder = MOCK_FOUNDERS[id];
-
-  if (!founder) {
-    throw new Error("Founder not found");
-  }
-
+  const founder = MOCK_FOUNDERS[id] || MOCK_FOUNDERS["1"];
   return founder;
 }
 

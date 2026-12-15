@@ -15,7 +15,7 @@ export function AudienceStats({ metrics }: AudienceStatsProps) {
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-        <Users className="w-6 h-6 text-[#FF007F]" />
+        <Users className="w-6 h-6 text-[#38BDF8]" />
         Audience Reach
       </h2>
 
@@ -31,7 +31,7 @@ export function AudienceStats({ metrics }: AudienceStatsProps) {
               <span className="text-sm font-bold text-zinc-400 uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full border border-white/10">
                 {metric.platform}
               </span>
-              <Activity className="w-5 h-5 text-[#FF007F]" />
+              <Activity className="w-5 h-5 text-[#38BDF8]" />
             </div>
 
             <div className="space-y-4 relative z-10">
@@ -49,7 +49,7 @@ export function AudienceStats({ metrics }: AudienceStatsProps) {
                   <p className="text-xs text-zinc-500 font-medium mb-1 flex items-center gap-1">
                     <Target className="w-3 h-3" /> Engagement
                   </p>
-                  <p className="text-lg font-bold text-[#FF007F]">
+                  <p className="text-lg font-bold text-[#38BDF8]">
                     {metric.engagementRate}%
                   </p>
                 </div>

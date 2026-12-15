@@ -425,7 +425,7 @@ function OrdersContent() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-black/95 p-6 md:p-12 overflow-y-auto">
+    <div className="w-full p-4 sm:p-6 md:p-10">
       <div className="max-w-5xl mx-auto space-y-8 pb-24">
         {showSuccess && (
           <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center gap-3 animate-in fade-in slide-in-from-top-4">

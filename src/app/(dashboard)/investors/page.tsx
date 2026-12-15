@@ -40,8 +40,8 @@ export default function InvestorsPage() {
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#00C6D8]/20 flex items-center justify-center border border-[#00C6D8]/30">
-            <CircleDollarSign className="w-5 h-5 text-[#00C6D8]" />
+          <div className="w-10 h-10 rounded-xl bg-[#38BDF8]/20 flex items-center justify-center border border-[#38BDF8]/30">
+            <CircleDollarSign className="w-5 h-5 text-[#38BDF8]" />
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -60,7 +60,7 @@ export default function InvestorsPage() {
             onClick={() => setActiveTab("directory")}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
               activeTab === "directory"
-                ? "bg-[#00C6D8] text-black shadow-md"
+                ? "bg-[#38BDF8] text-black shadow-md"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
@@ -71,7 +71,7 @@ export default function InvestorsPage() {
             onClick={() => setActiveTab("deals")}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
               activeTab === "deals"
-                ? "bg-[#00C6D8] text-black shadow-md"
+                ? "bg-[#38BDF8] text-black shadow-md"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
@@ -93,7 +93,7 @@ export default function InvestorsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search firms, angels, thesis..."
-                className="w-full bg-black border border-zinc-800 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#00C6D8]"
+                className="w-full bg-black border border-zinc-800 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#38BDF8]"
               />
             </div>
 

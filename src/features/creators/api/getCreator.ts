@@ -29,7 +29,8 @@ const mockCreators: RichCreatorProfile[] = [
     name: "Mia Chang",
     handle: "@mia_tech",
     username: "mia_tech",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Mia",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240&auto=format&fit=crop&q=80",
     bio: "Unboxing the future. I review the latest gadgets, software, and AI tools for a tech-savvy audience.",
     primaryPlatform: "YouTube",
     audienceSize: "1.2M",
@@ -65,7 +66,8 @@ const mockCreators: RichCreatorProfile[] = [
     name: "David Lee",
     handle: "@david_finance",
     username: "david_finance",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=David",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=240&auto=format&fit=crop&q=80",
     bio: "Making finance accessible. I breakdown complex fintech products, startup investing, and personal finance.",
     primaryPlatform: "X (Twitter)",
     audienceSize: "450K",
@@ -100,7 +102,8 @@ const mockCreators: RichCreatorProfile[] = [
     name: "Emma Wilson",
     handle: "@emma_codes",
     username: "emma_codes",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Emma",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=240&auto=format&fit=crop&q=80",
     bio: "Software engineering, career advice, and building in public. Documenting my journey as a self-taught dev.",
     primaryPlatform: "TikTok",
     audienceSize: "2.1M",
@@ -136,7 +139,8 @@ const mockCreators: RichCreatorProfile[] = [
     name: "Julian Brooks",
     handle: "@julian_creates",
     username: "julian_creates",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Julian",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=240&auto=format&fit=crop&q=80",
     bio: "Design, art direction, and creative tools. Showing you how to build beautiful things.",
     primaryPlatform: "Instagram",
     audienceSize: "850K",
@@ -173,9 +177,17 @@ export const getCreatorById = async (
 ): Promise<RichCreatorProfile | null> => {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const creator = mockCreators.find((c) => c.id === id);
-      resolve(creator || null);
-    }, 250);
+      const normalized = id.toLowerCase().replace("_", "-");
+      const creator =
+        mockCreators.find(
+          (c) =>
+            c.id === id ||
+            c.id === normalized ||
+            c.id.replace("-", "_") === id ||
+            c.id.endsWith(id.replace(/\D/g, "")),
+        ) || mockCreators[0];
+      resolve(creator);
+    }, 200);
   });
 };
 
